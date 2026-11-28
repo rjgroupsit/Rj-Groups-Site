@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { SectionTitle } from "@/components/ui/section-title";
 import { Input, Textarea, Checkbox, CreatableSelect } from "@/components/ui/input";
 import { useNotify } from "@/components/ui/notification";
-import { ArrowRight, Sparkles, Send, Shield, Users, Globe, Plane, Hotel, Car, Wallet, Briefcase } from "lucide-react";
+import { ArrowRight, Sparkles, Send, Shield, Users, Globe, Plane, Hotel, Car, Wallet, Briefcase, DollarSign, Code2 } from "lucide-react";
 
 const services = [
   { value: "Recruitment", label: "Recruitment", icon: Users },
@@ -13,6 +13,9 @@ const services = [
   { value: "Accommodation", label: "Accommodation", icon: Hotel },
   { value: "Vehicle Services", label: "Vehicle Services", icon: Car },
   { value: "Financial Services", label: "Financial Services", icon: Wallet },
+  { value: "Foreign Currency Exchange", label: "Foreign Currency Exchange", icon: DollarSign },
+  { value: "Send Money Abroad", label: "Send Money Abroad", icon: Send },
+  { value: "Software Development", label: "Software Development", icon: Code2 },
   { value: "Other", label: "Other", icon: Briefcase },
 ];
 
@@ -170,8 +173,7 @@ export default function EnquiryPage() {
             {services.map((service, index) => (
               <motion.div
                 key={service.value}
-                className="relative card-hover group p-6"
-                style={{ background: "var(--card-bg)", border: "1px solid var(--border)" }}
+                className="relative card-hover group p-6 card-light-gold"
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -285,7 +287,7 @@ function EnquiryForm() {
       viewport={{ once: true, margin: "-100px" }}
       transition={{ duration: 0.8, delay: 0.2 }}
     >
-      <form className="space-y-6" style={{ background: "var(--card-bg)", border: "1px solid var(--border)", borderRadius: "1.5rem", padding: "2.5rem" }}>
+      <form className="space-y-6 card-light-gold p-8 lg:p-10 rounded-3xl">
         <div className="grid sm:grid-cols-2 gap-6">
           <Input label="Full Name *" name="name" placeholder="Your name" required />
           <Input label="Email Address *" type="email" name="email" placeholder="example@gmail.com" required />
@@ -297,7 +299,7 @@ function EnquiryForm() {
             label="Service *"
             name="service"
             options={serviceOptions}
-            value=""
+            value={null}
             onChange={() => {}}
             required
             placeholder="Enter your required service"
@@ -308,7 +310,7 @@ function EnquiryForm() {
           label="Enquiry Type *"
           name="enquiryType"
           options={enquiryTypeOptions}
-          value=""
+          value={null}
           onChange={() => {}}
           required
           placeholder="Enter enquiry type"
@@ -319,7 +321,7 @@ function EnquiryForm() {
             label="Preferred Contact Method *"
             name="contactMethod"
             options={contactMethodOptions}
-            value=""
+            value={null}
             onChange={() => {}}
             required
             placeholder="Enter preferred contact method"
@@ -328,7 +330,7 @@ function EnquiryForm() {
             label="Budget Range"
             name="budget"
             options={budgetOptions}
-            value=""
+            value={null}
             onChange={() => {}}
             placeholder="Enter your budget range"
           />

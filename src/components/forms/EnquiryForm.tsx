@@ -46,6 +46,9 @@ const services = [
   "Accommodation",
   "Vehicle Services",
   "Financial Services",
+  "Foreign Currency Exchange",
+  "Send Money Abroad",
+  "Software Development",
   "Other",
 ];
 

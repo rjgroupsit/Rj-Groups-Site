@@ -46,16 +46,30 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     siteName: "RJ GROUPS",
+    images: [
+      {
+        url: "/images/logo.png",
+        width: 1200,
+        height: 630,
+        alt: "RJ GROUPS - Multi-Service Partner",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "RJ GROUPS | Premium Multi-Service Business Solutions",
     description:
       "Your trusted partner for recruitment, tourism, travel booking, accommodation, vehicle services, and financial services.",
+    images: ["/images/logo.png"],
   },
   robots: {
     index: true,
     follow: true,
+  },
+  icons: {
+    icon: "/images/logo.png",
+    shortcut: "/images/logo.png",
+    apple: "/images/logo.png",
   },
 };
 

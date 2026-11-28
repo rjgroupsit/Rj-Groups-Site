@@ -185,8 +185,7 @@ export default function TourismPage() {
             ].map((item, index) => (
               <motion.div
                 key={item.title}
-                className="relative card-hover group p-6"
-                style={{ background: "var(--card-bg)", border: "1px solid var(--border)" }}
+                className="relative card-hover group p-6 card-light-gold"
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -227,18 +226,9 @@ function DestinationFilters() {
           type="button"
           className={`px-6 py-3 rounded-full font-semibold text-sm transition-all duration-300 flex items-center gap-2 ${
             filter === "All"
-              ? "bg-[var(--primary-orange)] text-white"
-              : "text-[var(--text-secondary)] hover:text-[var(--primary-orange)]"
+              ? "bg-[var(--gold)] text-[var(--text-primary)] shadow-[0_10px_30px_-10px_rgba(212,175,55,0.4)]"
+              : "bg-[var(--card-inner-bg)] text-[var(--text-secondary)] border border-[var(--border)] hover:bg-[var(--card-bg-hover)] hover:text-[var(--text-primary)]"
           }`}
-          style={{
-            background: filter === "All"
-              ? "linear-gradient(135deg, var(--primary-orange), var(--secondary-orange))"
-              : "rgba(255, 255, 255, 0.03)",
-            border: filter === "All" ? "none" : "1px solid var(--border)",
-            boxShadow: filter === "All"
-              ? "0 10px 30px -10px rgba(255, 106, 0, 0.4)"
-              : "none",
-          }}
           whileTap={{ scale: 0.95 }}
           whileHover={{ y: -2 }}
         >
@@ -276,8 +266,7 @@ function DestinationsGrid({ destinations }: { destinations: Destination[] }) {
       {destinations.map((destination, index) => (
         <motion.article
           key={destination.name}
-          className="relative card-hover group overflow-hidden h-full"
-          style={{ background: "var(--card-bg)", border: "1px solid var(--border)" }}
+          className="relative card-hover group overflow-hidden h-full card-light-gold"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -291,15 +280,20 @@ function DestinationsGrid({ destinations }: { destinations: Destination[] }) {
               loading={index < 4 ? "eager" : "lazy"}
             />
 
-            <div className="absolute inset-0 bg-gradient-to-t from-[var(--background)]/90 via-transparent to-transparent" />
+            <div
+              className="absolute inset-0"
+              style={{
+                background: "linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.35) 45%, transparent 100%)",
+              }}
+            />
 
             <motion.span
               className="absolute top-4 left-4 px-3 py-1.5 rounded-full text-xs font-bold"
               style={{
-                background: "rgba(255, 255, 255, 0.15)",
+                background: "rgba(255, 255, 255, 0.95)",
                 backdropFilter: "blur(10px)",
-                border: "1px solid rgba(255, 106, 0, 0.3)",
-                color: "var(--primary-orange)",
+                color: "#171717",
+                border: "1px solid var(--border)",
               }}
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
@@ -312,16 +306,16 @@ function DestinationsGrid({ destinations }: { destinations: Destination[] }) {
               <motion.span
                 className="absolute top-4 right-4 px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-1"
                 style={{
-                  background: "rgba(255, 106, 0, 0.2)",
+                  background: "rgba(255, 255, 255, 0.95)",
                   backdropFilter: "blur(10px)",
-                  border: "1px solid rgba(255, 106, 0, 0.3)",
-                  color: "var(--primary-orange)",
+                  color: "#171717",
+                  border: "1px solid var(--border)",
                 }}
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.3 + index * 0.08 }}
               >
-                <Star className="h-3 w-3 fill-current" aria-hidden="true" />
+                <Star className="h-3 w-3 fill-current" style={{ color: "var(--gold)" }} aria-hidden="true" />
                 Popular
               </motion.span>
             )}
@@ -332,11 +326,11 @@ function DestinationsGrid({ destinations }: { destinations: Destination[] }) {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3 + index * 0.08 }}
             >
-              <h3 className="text-xl sm:text-2xl font-bold" style={{ color: "var(--text-primary)" }}>
+              <h3 className="text-xl sm:text-2xl font-bold" style={{ color: "#FFFFFF" }}>
                 {destination.name}
               </h3>
-              <motion.p className="text-sm flex items-center gap-1 mt-1" style={{ color: "var(--text-secondary)" }}>
-                <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+              <motion.p className="text-sm flex items-center gap-1 mt-1" style={{ color: "#FFFFFF" }}>
+                <MapPin className="h-3.5 w-3.5" aria-hidden="true" style={{ color: "var(--gold-light)" }} />
                 {destination.country}
               </motion.p>
             </motion.div>
@@ -351,17 +345,17 @@ function DestinationsGrid({ destinations }: { destinations: Destination[] }) {
               <Link
                 href={`/enquiry?destination=${encodeURIComponent(destination.name)}`}
                 className="inline-flex items-center gap-2 text-sm font-medium transition-colors group"
-                style={{ color: "var(--primary-orange)" }}
+                style={{ color: "var(--gold)" }}
                 aria-label={`Enquire about ${destination.name}`}
               >
                 Enquire Now
                 <motion.div
                   className="w-8 h-8 flex-shrink-0 flex items-center justify-center rounded-full opacity-0 group-hover:opacity-100"
-                  style={{ background: "rgba(255, 106, 0, 0.2)", border: "1px solid rgba(255, 106, 0, 0.3)" }}
+                  style={{ background: "rgba(212, 175, 55, 0.2)", border: "1px solid rgba(212, 175, 55, 0.3)" }}
                   whileHover={{ scale: 1.1, rotate: 180 }}
                   transition={{ duration: 0.3 }}
                 >
-                  <ChevronRight className="h-4 w-4" style={{ color: "var(--primary-orange)" }} aria-hidden="true" />
+                  <ChevronRight className="h-4 w-4" style={{ color: "var(--gold)" }} aria-hidden="true" />
                 </motion.div>
               </Link>
             </motion.div>

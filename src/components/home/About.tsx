@@ -104,8 +104,8 @@ export default function About() {
             <motion.div
               className="relative p-8 lg:p-12 rounded-3xl glass-strong"
               style={{
-                background: "linear-gradient(135deg, rgba(255, 106, 0, 0.1), rgba(23, 23, 23, 0.95))",
-                border: "1px solid rgba(255, 106, 0, 0.2)",
+                background: "linear-gradient(135deg, rgba(255, 106, 0, 0.1), var(--card-bg))",
+                border: "1px solid var(--border)",
               }}
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -164,8 +164,7 @@ export default function About() {
             {missionVision.map((item, index) => (
               <motion.div
                 key={item.title}
-                className="relative p-8 rounded-2xl glass-strong h-full"
-                style={{ border: "1px solid var(--border)" }}
+                className="relative p-8 rounded-2xl glass-strong h-full card-light-gold"
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -219,8 +218,7 @@ export default function About() {
             {coreValues.map((value, index) => (
               <motion.div
                 key={value.title}
-                className="relative p-7 rounded-2xl glass-strong h-full group"
-                style={{ border: "1px solid var(--border)" }}
+                className="relative p-7 rounded-2xl glass-strong h-full group card-light-gold"
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -273,8 +271,7 @@ export default function About() {
             {serviceAreas.map((service, index) => (
               <motion.div
                 key={service.name}
-                className="relative flex items-center gap-4 p-5 rounded-xl glass-strong group transition-all duration-300"
-                style={{ border: "1px solid var(--border)" }}
+                className="relative flex items-center gap-4 p-5 rounded-xl glass-strong group transition-all duration-300 card-light-gold"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -334,8 +331,7 @@ export default function About() {
               {whyChooseUs.map((item, index) => (
                 <motion.div
                   key={item}
-                  className="flex items-center gap-4 p-4 rounded-xl glass-strong group"
-                  style={{ border: "1px solid var(--border)" }}
+                  className="flex items-center gap-4 p-4 rounded-xl glass-strong group card-light-gold"
                   initial={{ opacity: 0, x: -20 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}

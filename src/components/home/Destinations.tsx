@@ -197,8 +197,7 @@ export default function Destinations() {
           {filteredDestinations.map((destination, index) => (
             <motion.article
               key={destination.id}
-              className="relative card-hover group overflow-hidden h-full"
-              style={{ background: "var(--card-bg)", border: "1px solid var(--border)" }}
+              className="relative card-hover group overflow-hidden h-full card-light-gold"
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}

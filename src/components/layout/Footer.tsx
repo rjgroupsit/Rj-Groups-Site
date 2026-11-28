@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Mail, Phone, MapPin, ArrowRight, Send, Globe, Users, Shield, Sparkles } from "lucide-react";
+import { Mail, Phone, MapPin, ArrowRight, Sparkles, Users, Send, Globe } from "lucide-react";
+import { EMAIL, EMAIL_LINK, PHONE_NUMBERS, PHONE_LINKS, GOOGLE_MAPS_LINK, SERVICES } from "@/lib/constants";
+import Logo from "@/components/ui/Logo";
 
 const quickLinks = [
   { name: "Home", href: "/" },
@@ -12,77 +14,70 @@ const quickLinks = [
   { name: "Enquiry", href: "/enquiry" },
 ];
 
-const serviceLinks = [
-  { name: "Recruitment", href: "/recruitment" },
-  { name: "Tourism", href: "/tourism" },
-  { name: "Travel Booking", href: "/travel-booking" },
-  { name: "Accommodation", href: "/accommodation" },
-  { name: "Vehicles", href: "/vehicles" },
-  { name: "Financial Services", href: "/financial-services" },
+const socialLinks = [
+  { name: "Facebook", href: "https://facebook.com", icon: Users },
+  { name: "Instagram", href: "https://instagram.com", icon: Send },
+  { name: "LinkedIn", href: "https://linkedin.com", icon: Globe },
+  { name: "YouTube", href: "https://youtube.com", icon: Mail },
 ];
 
-const socialLinks = [
-  { name: "LinkedIn", href: "https://linkedin.com", icon: Users, color: "hover:text-blue-400" },
-  { name: "Twitter", href: "https://twitter.com", icon: Send, color: "hover:text-sky-400" },
-  { name: "GitHub", href: "https://github.com", icon: Globe, color: "hover:text-gray-400" },
-  { name: "Email", href: "mailto:info@rj-groups.com", icon: Mail, color: "hover:text-orange-400" },
-  { name: "Support", href: "https://wa.me", icon: Shield, color: "hover:text-green-400" },
+const whatsappNumber = "919443679373";
+const whatsappLink = `https://wa.me/${whatsappNumber}`;
+
+const addressLines = [
+  "Enrich Point, 13/4/A3,",
+  "Opposite Venkateshwara Jewellery,",
+  "Tritapuram, Kuzhithurai Post – 629163,",
+  "Kanyakumari District, Tamil Nadu, India.",
 ];
 
 export default function Footer() {
   const currentYear = 2026;
 
+  const serviceLinks = SERVICES.map((service) => ({
+    name: service.title,
+    href: service.href,
+  }));
+
   return (
-    <footer className="relative" style={{ background: "var(--background)" }}>
-      {/* Background orbs */}
+    <footer className="relative bg-white text-[#171717]">
       <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
-        <div className="orb-glow orb-gold" style={{ top: "-200px", right: "-200px", width: "500px", height: "500px" }} />
+        <div className="absolute top-0 left-0 w-full h-24 bg-gradient-to-b from-[#FFF1C2]/30 to-transparent" />
       </div>
 
-      {/* MAIN FOOTER */}
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
+      <div className="relative w-full max-w-[1240px] mx-auto px-[24px] py-[60px] lg:py-[96px]">
         <motion.div
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12"
+          className="footer-grid gap-[32px]"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.8, ease: [0.25, 0.46, 0.45, 0.94] }}
         >
-          {/* COMPANY INFORMATION */}
-          <motion.div className="lg:col-span-1" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
-            <Link href="/" className="flex items-center gap-3 mb-6" aria-label="RJ GROUPS - Home">
-              <motion.div
-                className="flex items-center justify-center rounded-xl"
-                style={{
-                  background: "linear-gradient(135deg, var(--gold), var(--gold-light))",
-                  width: "48px",
-                  height: "48px",
-                }}
-                whileHover={{ scale: 1.05, rotate: 3 }}
-                aria-hidden="true"
-              >
-                <span className="font-bold text-xl text-[#080808]">RJ</span>
-              </motion.div>
-              <div>
-                <h2 className="font-bold text-xl" style={{ color: "var(--text-primary)" }}>
-                  RJ GROUPS
-                </h2>
-                <p className="text-xs -mt-0.5" style={{ color: "var(--gold)" }}>
-                  Multi-Service Partner
-                </p>
-              </div>
+          {/* COLUMN 1 - COMPANY INFORMATION */}
+          <motion.div
+            className="border-r border-[#E5C15B]/30 pr-[32px] lg:pr-0"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1 }}
+          >
+            <Link href="/" className="flex items-center gap-3 mb-4" aria-label="RJ GROUPS - Home">
+              <Logo variant="footer" showFullName={false} />
             </Link>
 
-            <p className="text-sm leading-relaxed mb-6" style={{ color: "var(--text-secondary)", lineHeight: 1.7 }}>
-              RJ GROUPS brings together recruitment, tourism, travel booking, accommodation, vehicle services, and financial services under one trusted platform.
+            <p className="text-sm font-semibold text-[#171717] mb-2 tracking-tight">
+              CONSULTANCY AND TRAVEL AGENCY PRIVATE LIMITED
             </p>
 
-            <p className="text-sm font-medium" style={{ color: "var(--text-primary)" }}>
+            <p className="text-sm leading-relaxed mb-6 text-[#454545]">
+              RJ GROUPS brings together recruitment, tourism, travel booking,
+              accommodation, vehicle services, and financial services under one trusted platform.
+            </p>
+
+            <p className="text-sm font-medium text-[#171717] mb-6">
               Your Trusted Partner.
             </p>
 
-            {/* Social links */}
-            <div className="mt-8 flex gap-3">
+            <div className="flex gap-3">
               {socialLinks.map((social, index) => (
                 <motion.a
                   key={social.name}
@@ -90,15 +85,11 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={social.name}
-                  className={`p-2 rounded-xl transition-all duration-300 flex items-center justify-center ${social.color}`}
-                  style={{
-                    background: "rgba(212, 175, 55, 0.1)",
-                    border: "1px solid rgba(212, 175, 55, 0.2)",
-                    color: "var(--text-muted)",
-                  }}
-                  whileHover={{ scale: 1.1, y: -2 }}
+                  className="w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-300"
+                  style={{ background: "#FFF1C2", border: "1px solid #E5B52F", color: "#171717" }}
+                  whileHover={{ scale: 1.05, y: -2 }}
                   whileTap={{ scale: 0.95 }}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.3 + index * 0.05 }}
                 >
@@ -108,28 +99,38 @@ export default function Footer() {
             </div>
           </motion.div>
 
-          {/* QUICK LINKS */}
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }}>
-            <h3 className="font-semibold text-lg mb-6" style={{ color: "var(--text-primary)" }}>
+          {/* COLUMN 2 - QUICK LINKS */}
+          <motion.div
+            className="border-r border-[#E5C15B]/30 pr-[32px] lg:pr-0"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.15 }}
+          >
+            <h3 className="font-semibold text-lg mb-6 text-[#171717]">
               Quick Links
             </h3>
             <nav aria-label="Quick links">
               <ul className="space-y-3" role="list">
                 {quickLinks.map((link, index) => (
-                  <motion.li key={link.href} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2 + index * 0.05 }}>
+                  <motion.li
+                    key={link.href}
+                    initial={{ opacity: 0, x: -10 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 0.2 + index * 0.05 }}
+                  >
                     <Link
                       href={link.href}
                       className="flex items-center gap-2 text-sm transition-all duration-300 group"
-                      style={{ color: "var(--text-secondary)" }}
+                      style={{ color: "#454545" }}
                     >
                       {link.name}
                       <motion.div
                         className="w-5 h-5 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100"
-                        style={{ background: "rgba(212, 175, 55, 0.2)", border: "1px solid rgba(212, 175, 55, 0.3)" }}
+                        style={{ background: "#FFF1C2", border: "1px solid #E5B52F" }}
                         whileHover={{ scale: [1, 1.1, 1] }}
                         transition={{ duration: 0.3 }}
                       >
-                        <ArrowRight className="h-3 w-3" style={{ color: "var(--gold)" }} aria-hidden="true" />
+                        <ArrowRight className="h-3 w-3" style={{ color: "#D4AF37" }} aria-hidden="true" />
                       </motion.div>
                     </Link>
                   </motion.li>
@@ -138,28 +139,38 @@ export default function Footer() {
             </nav>
           </motion.div>
 
-          {/* OUR SERVICES */}
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
-            <h3 className="font-semibold text-lg mb-6" style={{ color: "var(--text-primary)" }}>
+          {/* COLUMN 3 - OUR SERVICES */}
+          <motion.div
+            className="border-r border-[#E5C15B]/30 pr-[32px] lg:pr-0"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2 }}
+          >
+            <h3 className="font-semibold text-lg mb-6 text-[#171717]">
               Our Services
             </h3>
             <nav aria-label="Our services">
               <ul className="space-y-3" role="list">
                 {serviceLinks.map((link, index) => (
-                  <motion.li key={link.href} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2 + index * 0.05 }}>
+                  <motion.li
+                    key={link.href}
+                    initial={{ opacity: 0, x: -10 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 0.2 + index * 0.05 }}
+                  >
                     <Link
                       href={link.href}
                       className="flex items-center gap-2 text-sm transition-all duration-300 group"
-                      style={{ color: "var(--text-secondary)" }}
+                      style={{ color: "#454545" }}
                     >
                       {link.name}
                       <motion.div
                         className="w-5 h-5 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100"
-                        style={{ background: "rgba(212, 175, 55, 0.2)", border: "1px solid rgba(212, 175, 55, 0.3)" }}
+                        style={{ background: "#FFF1C2", border: "1px solid #E5B52F" }}
                         whileHover={{ scale: [1, 1.1, 1] }}
                         transition={{ duration: 0.3 }}
                       >
-                        <ArrowRight className="h-3 w-3" style={{ color: "var(--gold)" }} aria-hidden="true" />
+                        <ArrowRight className="h-3 w-3" style={{ color: "#D4AF37" }} aria-hidden="true" />
                       </motion.div>
                     </Link>
                   </motion.li>
@@ -168,125 +179,149 @@ export default function Footer() {
             </nav>
           </motion.div>
 
-          {/* CONTACT INFORMATION */}
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 }}>
-            <h3 className="font-semibold text-lg mb-6" style={{ color: "var(--text-primary)" }}>
+          {/* COLUMN 4 - CONTACT INFORMATION */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.25 }}
+          >
+            <h3 className="font-semibold text-lg mb-6 text-[#171717]">
               Contact Information
             </h3>
-            <address className="not-italic space-y-4" style={{ color: "var(--text-secondary)" }}>
-              <div className="flex items-start gap-3">
-                <div className="flex-shrink-0 p-2 rounded-lg" style={{ background: "rgba(212, 175, 55, 0.1)", color: "var(--gold)" }}>
-                  <MapPin className="h-5 w-5" aria-hidden="true" />
+            <div className="contact-grid gap-[16px]">
+              <motion.div
+                className="flex items-start gap-3 min-h-[115px] w-full p-[18px] rounded-[18px] bg-[#FFF1C2] border border-[#E5B52F]"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.3 }}
+                whileHover={{ y: -2 }}
+              >
+                <div className="flex-shrink-0 w-[48px] h-[48px] p-2 rounded-lg bg-[#FFF1C2]/50 border border-[#E5B52F]">
+                  <MapPin className="h-5 w-5 text-[#171717]" aria-hidden="true" />
                 </div>
-                <div>
-                  <p className="text-sm font-medium" style={{ color: "var(--text-primary)" }}>Visit Us</p>
-                  <p className="text-sm mt-0.5">Contact us for our office location.</p>
+                <div className="flex-1 min-w-0">
+                  <p className="text-sm font-semibold text-[#171717] leading-none mb-1">Visit Us</p>
+                  <a
+                    href={GOOGLE_MAPS_LINK}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm text-[#454545] leading-relaxed block hover:text-[#D4AF37] transition-colors"
+                    dangerouslySetInnerHTML={{ __html: addressLines.join("<br>") }}
+                  />
                 </div>
-              </div>
+              </motion.div>
 
-              <div className="flex items-center gap-3">
-                <div className="flex-shrink-0 p-2 rounded-lg" style={{ background: "rgba(212, 175, 55, 0.1)", color: "var(--gold)" }}>
-                  <Mail className="h-5 w-5" aria-hidden="true" />
+              <motion.div
+                className="flex items-start gap-3 min-h-[115px] w-full p-[18px] rounded-[18px] bg-[#FFF1C2] border border-[#E5B52F]"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.35 }}
+                whileHover={{ y: -2 }}
+              >
+                <div className="flex-shrink-0 w-[48px] h-[48px] p-2 rounded-lg bg-[#FFF1C2]/50 border border-[#E5B52F]">
+                  <Phone className="h-5 w-5 text-[#171717]" aria-hidden="true" />
                 </div>
-                <a
-                  href="mailto:info@rj-groups.com"
-                  className="text-sm transition-colors group"
-                  style={{ color: "var(--text-secondary)" }}
-                >
-                  info@rj-groups.com
-                  <motion.span
-                    className="ml-1 opacity-0 group-hover:opacity-100"
-                    style={{ color: "var(--gold)" }}
-                  >
-                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </motion.span>
-                </a>
-              </div>
+                <div className="flex-1 min-w-0">
+                  <p className="text-sm font-semibold text-[#171717] leading-none mb-2">Phone / Enquiries</p>
+                  <div className="space-y-1">
+                    {PHONE_NUMBERS.map((phone, index) => (
+                      <a
+                        key={phone}
+                        href={PHONE_LINKS[index]}
+                        className="text-sm text-[#454545] leading-relaxed block hover:text-[#D4AF37] transition-colors"
+                      >
+                        {phone}
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              </motion.div>
 
-              <div className="flex items-center gap-3">
-                <div className="flex-shrink-0 p-2 rounded-lg" style={{ background: "rgba(212, 175, 55, 0.1)", color: "var(--gold)" }}>
-                  <Phone className="h-5 w-5" aria-hidden="true" />
+              <motion.div
+                className="flex items-start gap-3 min-h-[115px] w-full p-[18px] rounded-[18px] bg-[#FFF1C2] border border-[#E5B52F]"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.4 }}
+                whileHover={{ y: -2 }}
+              >
+                <div className="flex-shrink-0 w-[48px] h-[48px] p-2 rounded-lg bg-[#FFF1C2]/50 border border-[#E5B52F]">
+                  <Mail className="h-5 w-5 text-[#171717]" aria-hidden="true" />
                 </div>
-                <a
-                  href="tel:+910000000000"
-                  className="text-sm transition-colors group"
-                  style={{ color: "var(--text-secondary)" }}
-                >
-                  +91 00000 00000
-                  <motion.span
-                    className="ml-1 opacity-0 group-hover:opacity-100"
-                    style={{ color: "var(--gold)" }}
+                <div className="flex-1 min-w-0">
+                  <p className="text-sm font-semibold text-[#171717] leading-none mb-1">Email Us</p>
+                  <a
+                    href={EMAIL_LINK}
+                    className="text-sm text-[#454545] leading-relaxed block hover:text-[#D4AF37] transition-colors break-words"
                   >
-                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </motion.span>
-                </a>
-              </div>
+                    {EMAIL}
+                  </a>
+                </div>
+              </motion.div>
 
-              <div className="flex items-center gap-3 pt-2">
-                <div className="flex-shrink-0 p-2 rounded-lg" style={{ background: "rgba(212, 175, 55, 0.1)", color: "var(--gold)" }}>
-                  <Sparkles className="h-5 w-5" aria-hidden="true" />
+              <motion.div
+                className="flex items-start gap-3 min-h-[115px] w-full p-[18px] rounded-[18px] bg-[#FFF1C2] border border-[#E5B52F]"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.45 }}
+                whileHover={{ y: -2 }}
+              >
+                <div className="flex-shrink-0 w-[48px] h-[48px] p-2 rounded-lg bg-[#E8F5E9] border border-[#2E7D32]">
+                  <Sparkles className="h-5 w-5 text-[#25D366]" aria-hidden="true" />
                 </div>
-                <a
-                  href="https://wa.me"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-sm transition-colors group"
-                  style={{ color: "var(--text-secondary)" }}
-                >
-                  WhatsApp Support
-                  <motion.span
-                    className="ml-1 opacity-0 group-hover:opacity-100"
-                    style={{ color: "var(--gold)" }}
+                <div className="flex-1 min-w-0">
+                  <p className="text-sm font-semibold text-[#171717] leading-none mb-1">WhatsApp Support</p>
+                  <a
+                    href={whatsappLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm text-[#454545] leading-relaxed block hover:text-[#D4AF37] transition-colors"
                   >
-                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </motion.span>
-                </a>
-              </div>
-            </address>
+                    Chat with us on WhatsApp
+                  </a>
+                </div>
+              </motion.div>
+            </div>
           </motion.div>
         </motion.div>
 
-        {/* GOLD DIVIDER */}
         <motion.div
-          className="mt-12 lg:mt-16 relative"
+          className="mt-[32px] relative"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.5 }}
         >
-          <div className="gold-line" />
-          <div className="absolute left-1/2 -translate-x-1/2 top-0 w-24 h-1.5" style={{ background: "linear-gradient(90deg, var(--gold), var(--gold-light))", borderRadius: "2px" }} />
+          <div className="h-[1px] bg-gradient-to-r from-transparent via-[#E5B52F] to-transparent mx-[32px]" />
         </motion.div>
 
-        {/* COPYRIGHT SECTION */}
         <motion.div
-          className="mt-8 flex flex-col md:flex-row justify-between items-center gap-4"
+          className="mt-[32px] flex flex-col md:flex-row justify-between items-center gap-4"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.6 }}
         >
-          <p className="text-sm text-center md:text-left" style={{ color: "var(--text-muted)" }}>
+          <p className="text-sm text-center md:text-left text-[#454545]">
             © {currentYear} RJ GROUPS. All Rights Reserved.
           </p>
 
           <nav aria-label="Legal links" className="flex flex-wrap justify-center gap-4 md:gap-6">
             <Link
               href="/privacy-policy"
-              className="text-sm transition-colors"
-              style={{ color: "var(--text-muted)" }}
+              className="text-sm transition-colors hover:text-[#D4AF37]"
+              style={{ color: "#454545" }}
             >
               Privacy Policy
             </Link>
             <Link
               href="/terms-and-conditions"
-              className="text-sm transition-colors"
-              style={{ color: "var(--text-muted)" }}
+              className="text-sm transition-colors hover:text-[#D4AF37]"
+              style={{ color: "#454545" }}
             >
               Terms & Conditions
             </Link>
             <Link
               href="/enquiry"
-              className="text-sm transition-colors"
-              style={{ color: "var(--text-muted)" }}
+              className="text-sm transition-colors hover:text-[#D4AF37]"
+              style={{ color: "#454545" }}
             >
               Enquiry
             </Link>

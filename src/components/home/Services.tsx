@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import { SectionTitle } from "@/components/ui/section-title";
 import { ButtonLink } from "@/components/ui/button";
-import { Briefcase, Globe, Plane, Hotel, Car, Wallet, Users, MapPin, Ticket, Bus, Landmark, Check, ChevronRight } from "lucide-react";
+import { Briefcase, Globe, Plane, Hotel, Car, Wallet, Users, MapPin, Ticket, Bus, Landmark, Check, ChevronRight, DollarSign, Send, Code2 } from "lucide-react";
 
 const services = [
   {
@@ -61,6 +61,33 @@ const services = [
     features: ["Financial Enquiries", "Application Assistance", "Customer Support"],
     featured: false,
   },
+  {
+    id: 7,
+    title: "Foreign Currency Exchange",
+    description: "Competitive foreign currency exchange for travel and business needs.",
+    icon: DollarSign,
+    href: "/foreign-currency-exchange",
+    features: ["Best Exchange Rates", "Multi-Currency Support", "Secure Transactions"],
+    featured: false,
+  },
+  {
+    id: 8,
+    title: "Send Money Abroad",
+    description: "Secure and fast international money transfer services.",
+    icon: Send,
+    href: "/send-money-abroad",
+    features: ["International Remittance", "Fast Delivery", "Competitive Fees"],
+    featured: false,
+  },
+  {
+    id: 9,
+    title: "Software Development",
+    description: "Custom software development solutions for businesses of all sizes.",
+    icon: Code2,
+    href: "/software-development",
+    features: ["Web Applications", "Mobile Apps", "Enterprise Software"],
+    featured: false,
+  },
 ];
 
 export default function Services() {
@@ -99,8 +126,7 @@ export default function Services() {
           {services.map((service, index) => (
             <motion.article
               key={service.id}
-              className="relative card-hover group h-full"
-              style={{ background: "var(--card-bg)", border: "1px solid var(--border)" }}
+              className="relative service-card group h-full"
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -199,22 +225,16 @@ export default function Services() {
                 >
                   <Link
                     href={service.href}
-                    className="w-full inline-flex items-center justify-center gap-2 font-medium py-3 px-5 rounded-xl transition-all duration-300 group"
-                    style={{
-                      background: "rgba(255, 106, 0, 0.1)",
-                      border: "1px solid rgba(255, 106, 0, 0.2)",
-                      color: "var(--primary-orange)",
-                    }}
+                    className="service-cta group"
                     aria-label={`View details about ${service.title}`}
                   >
                     View Details
                     <motion.div
-                      className="w-8 h-8 flex-shrink-0 flex items-center justify-center rounded-full"
-                      style={{ background: "rgba(255, 106, 0, 0.2)", border: "1px solid rgba(255, 106, 0, 0.3)" }}
+                      className="service-cta-arrow"
                       whileHover={{ scale: 1.1, rotate: 180 }}
                       transition={{ duration: 0.3 }}
                     >
-                      <ChevronRight className="h-4 w-4" style={{ color: "var(--primary-orange)" }} aria-hidden="true" />
+                      <ChevronRight className="h-4 w-4" aria-hidden="true" />
                     </motion.div>
                   </Link>
                 </motion.div>

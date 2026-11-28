@@ -155,8 +155,7 @@ export default function ServicesPage() {
             {allServices.map((service, index) => (
               <motion.article
                 key={service.id}
-                className="relative card-hover group h-full"
-                style={{ background: "var(--card-bg)", border: "1px solid var(--border)" }}
+                className="relative service-card group h-full"
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}

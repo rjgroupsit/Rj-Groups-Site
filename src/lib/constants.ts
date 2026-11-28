@@ -50,9 +50,9 @@ export const COMPANY_INFO: Readonly<CompanyInfo> = {
   shortName: "RJ",
   description:
     "Professional solutions for recruitment, tourism, travel, accommodation, vehicles, and financial services.",
-  email: "info@rj-groups.com",
-  phone: "+91 00000 00000",
-  address: "India",
+  email: "rjgroups2025@gmail.com",
+  phone: "+91 94436 79373",
+  address: "Enrich Point, 13/4/A3, Opposite Venkateshwara Jewellery, Tritapuram, Kuzhithurai Post – 629163, Kanyakumari District, Tamil Nadu, India",
   website: "https://www.rj-groups.com",
 };
 
@@ -88,6 +88,9 @@ export const ROUTES = {
   ACCOMMODATION: "/accommodation",
   VEHICLES: "/vehicles",
   FINANCIAL_SERVICES: "/financial-services",
+  FOREIGN_CURRENCY: "/foreign-currency-exchange",
+  SEND_MONEY: "/send-money-abroad",
+  SOFTWARE_DEVELOPMENT: "/software-development",
   CONTACT: "/contact",
   ENQUIRY: "/enquiry",
 } as const;
@@ -148,7 +151,7 @@ export const NAVIGATION: readonly NavigationItem[] = [
 export const SERVICES: readonly ServiceItem[] = [
   {
     id: "recruitment",
-    title: "Recruitment Services",
+    title: "Recruitment",
     description:
       "Connecting talented candidates with suitable career opportunities.",
     href: ROUTES.RECRUITMENT,
@@ -156,7 +159,7 @@ export const SERVICES: readonly ServiceItem[] = [
   },
   {
     id: "tourism",
-    title: "Tourism Services",
+    title: "Tourism",
     description:
       "Explore destinations and enjoy memorable travel experiences.",
     href: ROUTES.TOURISM,
@@ -180,7 +183,7 @@ export const SERVICES: readonly ServiceItem[] = [
   },
   {
     id: "vehicles",
-    title: "Vehicle Services",
+    title: "Vehicles",
     description:
       "Transportation and vehicle solutions for your journeys.",
     href: ROUTES.VEHICLES,
@@ -194,16 +197,64 @@ export const SERVICES: readonly ServiceItem[] = [
     href: ROUTES.FINANCIAL_SERVICES,
     icon: "briefcase",
   },
+  {
+    id: "foreign-currency-exchange",
+    title: "Foreign Currency Exchange",
+    description:
+      "Competitive foreign currency exchange for travel and business needs.",
+    href: ROUTES.FOREIGN_CURRENCY,
+    icon: "dollar-sign",
+  },
+  {
+    id: "send-money-abroad",
+    title: "Send Money Abroad",
+    description:
+      "Secure and fast international money transfer services.",
+    href: ROUTES.SEND_MONEY,
+    icon: "send",
+  },
+  {
+    id: "software-development",
+    title: "Software Development",
+    description:
+      "Custom software development solutions for businesses of all sizes.",
+    href: ROUTES.SOFTWARE_DEVELOPMENT,
+    icon: "code-2",
+  },
 ];
 
 // --------------------------------------------
 // CONTACT INFORMATION
 // --------------------------------------------
 
+export const PHONE_NUMBERS = [
+  "+91 94436 79373",
+  "+91 94433 82573",
+  "+91 94430 74373",
+  "+91 99944 65373",
+] as const;
+
+export const PRIMARY_PHONE = PHONE_NUMBERS[0];
+
+export const PHONE_LINKS = PHONE_NUMBERS.map((phone) => `tel:${phone.replace(/\s/g, "")}`);
+
+export const EMAIL = "rjgroups2025@gmail.com";
+
+export const EMAIL_LINK = `mailto:${EMAIL}`;
+
+export const OFFICE_ADDRESS =
+  "Enrich Point, 13/4/A3, Opposite Venkateshwara Jewellery, Tritapuram, Kuzhithurai Post – 629163, Kanyakumari District, Tamil Nadu, India";
+
+export const GOOGLE_MAPS_LINK = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(OFFICE_ADDRESS)}`;
+
 export const CONTACT_INFO = {
-  email: COMPANY_INFO.email,
-  phone: COMPANY_INFO.phone,
-  address: COMPANY_INFO.address,
+  email: EMAIL,
+  phone: PRIMARY_PHONE,
+  phones: PHONE_NUMBERS,
+  phoneLinks: PHONE_LINKS,
+  emailLink: EMAIL_LINK,
+  address: OFFICE_ADDRESS,
+  mapsLink: GOOGLE_MAPS_LINK,
   workingHours: {
     weekdays: "Monday - Saturday",
     timing: "9:00 AM - 6:00 PM",
@@ -291,6 +342,9 @@ export const SERVICE_OPTIONS: readonly SelectOption[] = [
   { label: "Accommodation", value: "Accommodation" },
   { label: "Vehicle Services", value: "Vehicle Services" },
   { label: "Financial Services", value: "Financial Services" },
+  { label: "Foreign Currency Exchange", value: "Foreign Currency Exchange" },
+  { label: "Send Money Abroad", value: "Send Money Abroad" },
+  { label: "Software Development", value: "Software Development" },
   { label: "Other", value: "Other" },
 ];
 

@@ -46,7 +46,7 @@ export function CreatableSelect<T extends { label: string; value: string }>({
   const inputId = id || generatedId;
 
   const containerRef = useRef<HTMLDivElement>(null);
-  const inputRef = useRef<HTMLInputElement>(null);
+  const inputRef = useRef<HTMLButtonElement>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const optionsRef = useRef<HTMLDivElement>(null);
 
@@ -164,7 +164,7 @@ export function CreatableSelect<T extends { label: string; value: string }>({
       className={cn("relative w-full", className)}
     >
       {label && (
-        <label htmlFor={inputId} className="block text-sm font-medium mb-2" style={{ color: "var(--text-secondary)" }}>
+        <label htmlFor={inputId} className="block text-sm font-medium mb-2 label-light">
           {label} {required && <span style={{ color: "var(--gold)" }}>*</span>}
         </label>
       )}
@@ -249,11 +249,7 @@ export function CreatableSelect<T extends { label: string; value: string }>({
               ref={dropdownRef}
               id={`${inputId}-listbox`}
               role="listbox"
-              className="absolute z-50 w-full mt-1.5 max-h-96 overflow-auto rounded-xl glass-strong shadow-2xl"
-              style={{
-                border: "1px solid rgba(212, 175, 55, 0.3)",
-                background: "var(--card-bg)",
-              }}
+              className="absolute z-50 w-full mt-1.5 max-h-96 overflow-auto rounded-xl glass-strong shadow-2xl card-light-gold"
               initial={{ opacity: 0, y: -8, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -8, scale: 0.98 }}
@@ -268,12 +264,7 @@ export function CreatableSelect<T extends { label: string; value: string }>({
                     onChange={handleInputChange}
                     onKeyDown={handleKeyDown}
                     placeholder={searchPlaceholder}
-                    className="w-full pl-10 pr-4 py-2.5 rounded-xl text-sm transition-all"
-                    style={{
-                      background: "rgba(255, 255, 255, 0.03)",
-                      border: "1px solid var(--border)",
-                      color: "var(--text-primary)",
-                    }}
+                    className="w-full pl-10 pr-4 py-2.5 rounded-xl text-sm transition-all input-light"
                     autoFocus
                     aria-label="Search options"
                     aria-controls={`${inputId}-options`}
@@ -343,7 +334,7 @@ export function CreatableSelect<T extends { label: string; value: string }>({
                         <Plus className="h-3 w-3" aria-hidden="true" />
                       </motion.span>
                       <span>
-                        {createOptionText} "{searchQuery}"
+                        {createOptionText} &ldquo;{searchQuery}&rdquo;
                       </span>
                     </motion.div>
                   )}

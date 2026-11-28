@@ -146,8 +146,7 @@ export default function VehiclesPage() {
             ].map((item, index) => (
               <motion.div
                 key={item.title}
-                className="relative card-hover group p-6"
-                style={{ background: "var(--card-bg)", border: "1px solid var(--border)" }}
+                className="relative card-hover group p-6 card-light-gold"
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -225,7 +224,7 @@ function VehicleForm() {
       viewport={{ once: true, margin: "-100px" }}
       transition={{ duration: 0.8, delay: 0.2 }}
     >
-      <form className="space-y-6" style={{ background: "var(--card-bg)", border: "1px solid var(--border)", borderRadius: "1.5rem", padding: "2.5rem" }}>
+      <form className="space-y-6 card-light-gold p-8 lg:p-10 rounded-3xl">
         <div className="grid sm:grid-cols-2 gap-6">
           <Input label="Full Name *" name="name" placeholder="Enter your name" required />
           <Input label="Email Address *" type="email" name="email" placeholder="example@gmail.com" required />
@@ -248,7 +247,7 @@ function VehicleForm() {
 
         <div className="grid sm:grid-cols-2 gap-6">
           <Input label="End Date" type="date" name="endDate" />
-          <Input label="Number of Passengers *" type="number" name="passengers" min={1} max={50} value={1} required />
+          <Input label="Number of Passengers *" type="number" name="passengers" min={1} max={50} defaultValue={1} required />
         </div>
 
         <Textarea label="Additional Requirements" name="requirements" placeholder="Special needs, luggage space, driver preference, etc." rows={3} />

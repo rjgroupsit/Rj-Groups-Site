@@ -182,8 +182,7 @@ export default function Testimonials() {
           {visibleTestimonials.map((testimonial, index) => (
             <motion.article
               key={testimonial.id}
-              className="relative card-hover group p-6 lg:p-7 h-full flex flex-col"
-              style={{ background: "var(--card-bg)", border: "1px solid var(--border)" }}
+              className="relative card-hover group p-6 lg:p-7 h-full flex flex-col card-light-gold"
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 + index * 0.08, duration: 0.5 }}

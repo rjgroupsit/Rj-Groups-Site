@@ -250,7 +250,7 @@ export default function PrivacyPolicyPage() {
                   <h2 className="text-2xl font-bold" style={{ color: "#171717" }}>1. Introduction</h2>
                 </div>
                 <p>
-                  RJ GROUPS ("we," "our," or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website <code>rj-groups.com</code> (the "Website") or use our services. Please read this policy carefully to understand our practices regarding your personal data.
+                  RJ GROUPS (&ldquo;we,&rdquo; &ldquo;our,&rdquo; or &ldquo;us&rdquo;) is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website <code>rj-groups.com</code> (the &ldquo;Website&rdquo;) or use our services. Please read this policy carefully to understand our practices regarding your personal data.
                 </p>
                 <p className="mt-4">
                   By using our Website or services, you agree to the collection and use of information in accordance with this policy. If you do not agree with the terms of this Privacy Policy, please do not access the Website or use our services.
@@ -424,7 +424,7 @@ export default function PrivacyPolicyPage() {
                   </div>
                   <h2 className="text-2xl font-bold" style={{ color: "#171717" }}>10. Changes to This Policy</h2>
                 </div>
-                <p>We may update this Privacy Policy from time to time. We will notify you of any material changes by posting the new policy on this page with an updated "Last updated" date. For significant changes, we may provide additional notice (email notification or prominent notice on the Website).</p>
+                <p>We may update this Privacy Policy from time to time. We will notify you of any material changes by posting the new policy on this page with an updated &ldquo;Last updated&rdquo; date. For significant changes, we may provide additional notice (email notification or prominent notice on the Website).</p>
                 <p className="mt-4">
                   Your continued use of the Website or services after changes constitutes acceptance of the revised policy.
                 </p>
@@ -440,19 +440,18 @@ export default function PrivacyPolicyPage() {
                 </div>
                 <p>If you have any questions about this Privacy Policy or our data practices, please contact us:</p>
                 <div className="mt-6 grid sm:grid-cols-2 gap-4">
-                  <div className="p-4 rounded-xl" style={{ background: "var(--card-bg)", border: "1px solid var(--border)" }}>
-                    <p className="font-medium" style={{ color: "var(--text-primary)" }}>Email</p>
-                    <a href="mailto:privacy@rj-groups.com" className="mt-1 block text-blue-400 hover:text-blue-300 transition-colors" style={{ color: "var(--gold)" }}>
-                      privacy@rj-groups.com
-                    </a>
-                  </div>
-                  <div className="p-4 rounded-xl" style={{ background: "var(--card-bg)", border: "1px solid var(--border)" }}>
-                    <p className="font-medium" style={{ color: "var(--text-primary)" }}>Address</p>
-                    <address className="mt-1 not-italic text-sm" style={{ color: "var(--text-secondary)" }}>
-                      RJ GROUPS, 123 Business Park, Suite 400<br />
-                      City, State 12345, Country
-                    </address>
-                  </div>
+                    <div className="p-4 rounded-xl card-light-gold">
+                      <p className="font-medium text-heading-light">Email</p>
+                      <a href="mailto:rjgroups2025@gmail.com" className="mt-1 block text-blue-400 hover:text-blue-300 transition-colors" style={{ color: "var(--gold)" }}>
+                        rjgroups2025@gmail.com
+                      </a>
+                    </div>
+                    <div className="p-4 rounded-xl card-light-gold">
+                      <p className="font-medium text-heading-light">Address</p>
+                      <address className="mt-1 not-italic text-sm text-body-light">
+                        Enrich Point, 13/4/A3, Opposite Venkateshwara Jewellery, Tritapuram, Kuzhithurai Post &ndash; 629163, Kanyakumari District, Tamil Nadu, India
+                      </address>
+                    </div>
                 </div>
               </section>
             </div>

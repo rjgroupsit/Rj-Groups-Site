@@ -256,7 +256,7 @@ export default function TermsAndConditionsPage() {
                   <h2 className="text-2xl font-bold" style={{ color: "#171717" }}>1. Introduction</h2>
                 </div>
                 <p>
-                  Welcome to RJ GROUPS. These Terms & Conditions ("Terms") govern your access to and use of the website <code>rj-groups.com</code> (the "Website") and any services provided by RJ GROUPS ("we," "our," or "us"). By accessing or using the Website, you acknowledge that you have read, understood, and agree to be bound by these Terms.
+                  Welcome to RJ GROUPS. These Terms & Conditions (&ldquo;Terms&rdquo;) govern your access to and use of the website <code>rj-groups.com</code> (the &ldquo;Website&rdquo;) and any services provided by RJ GROUPS (&ldquo;we,&rdquo; &ldquo;our,&rdquo; or &ldquo;us&rdquo;). By accessing or using the Website, you acknowledge that you have read, understood, and agree to be bound by these Terms.
                 </p>
                 <p className="mt-4">
                   If you do not agree with any part of these Terms, you must not access or use the Website. We reserve the right to modify these Terms at any time. Your continued use of the Website after any changes constitutes acceptance of the revised Terms.
@@ -420,7 +420,7 @@ export default function TermsAndConditionsPage() {
                   </div>
                   <h2 className="text-2xl font-bold" style={{ color: "#171717" }}>8. Disclaimers</h2>
                 </div>
-                <p>The Website and services are provided "as is" and "as available" without warranties of any kind, either express or implied, including but not limited to:</p>
+                <p>The Website and services are provided &ldquo;as is&rdquo; and &ldquo;as available&rdquo; without warranties of any kind, either express or implied, including but not limited to:</p>
                 <ul className="list-disc list-inside space-y-2 mt-4">
                   <li>Warranties of merchantability or fitness for a particular purpose</li>
                   <li>Warranties of non-infringement</li>
@@ -508,7 +508,7 @@ export default function TermsAndConditionsPage() {
                 </div>
                 <p>We may modify these Terms at any time. Material changes will be communicated via the Website or email. Your continued use after changes constitutes acceptance.</p>
                 <p className="mt-4">
-                  We encourage you to review these Terms periodically. The "Last updated" date at the top indicates the most recent revision.
+                  We encourage you to review these Terms periodically. The &ldquo;Last updated&rdquo; date at the top indicates the most recent revision.
                 </p>
               </section>
 
@@ -522,17 +522,16 @@ export default function TermsAndConditionsPage() {
                 </div>
                 <p>If you have any questions about these Terms, please contact us:</p>
                 <div className="mt-6 grid sm:grid-cols-2 gap-4">
-                  <div className="p-4 rounded-xl" style={{ background: "var(--card-bg)", border: "1px solid var(--border)" }}>
-                    <p className="font-medium" style={{ color: "var(--text-primary)" }}>Email</p>
-                    <a href="mailto:legal@rj-groups.com" className="mt-1 block text-blue-400 hover:text-blue-300 transition-colors" style={{ color: "var(--gold)" }}>
-                      legal@rj-groups.com
+                  <div className="p-4 rounded-xl card-light-gold">
+                    <p className="font-medium text-heading-light">Email</p>
+                    <a href="mailto:rjgroups2025@gmail.com" className="mt-1 block text-blue-400 hover:text-blue-300 transition-colors" style={{ color: "var(--gold)" }}>
+                      rjgroups2025@gmail.com
                     </a>
                   </div>
-                  <div className="p-4 rounded-xl" style={{ background: "var(--card-bg)", border: "1px solid var(--border)" }}>
-                    <p className="font-medium" style={{ color: "var(--text-primary)" }}>Address</p>
-                    <address className="mt-1 not-italic text-sm" style={{ color: "var(--text-secondary)" }}>
-                      RJ GROUPS, 123 Business Park, Suite 400<br />
-                      City, State 12345, Country
+                  <div className="p-4 rounded-xl card-light-gold">
+                    <p className="font-medium text-heading-light">Address</p>
+                    <address className="mt-1 not-italic text-sm text-body-light">
+                      Enrich Point, 13/4/A3, Opposite Venkateshwara Jewellery, Tritapuram, Kuzhithurai Post &ndash; 629163, Kanyakumari District, Tamil Nadu, India
                     </address>
                   </div>
                 </div>

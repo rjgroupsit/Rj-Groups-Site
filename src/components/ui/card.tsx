@@ -4,7 +4,7 @@ import { ReactNode, HTMLAttributes, forwardRef } from "react";
 import { motion, HTMLMotionProps } from "framer-motion";
 
 interface CardProps {
-  variant?: "default" | "glass" | "strong";
+  variant?: "default" | "light-gold" | "gold-gradient" | "inner-white" | "glass" | "strong";
   hover?: boolean;
   children: ReactNode;
   className?: string;
@@ -16,6 +16,9 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
     const baseClasses = "rounded-2xl transition-all duration-300";
     const variantClasses = {
       default: "bg-[var(--card-bg)] border border-[var(--border)]",
+      "light-gold": "card-light-gold",
+      "gold-gradient": "card-gold-gradient",
+      "inner-white": "card-inner-white",
       glass: "glass",
       strong: "glass-strong",
     };

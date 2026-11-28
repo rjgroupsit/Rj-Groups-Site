@@ -4,9 +4,10 @@ import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronDown, Menu, X, Users, Globe, Ticket, Bus, Landmark, Home, Info, MapPin, Briefcase, Hotel } from "lucide-react";
+import { ChevronDown, Menu, X, Users, Globe, Ticket, Bus, Landmark, Home, Info, MapPin, Briefcase, Hotel, DollarSign, Send, Code2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
+import Logo from "@/components/ui/Logo";
 
 const mainLinks = [
   { name: "Home", href: "/", icon: Home },
@@ -24,6 +25,9 @@ const serviceLinks = [
   { name: "Accommodation", href: "/accommodation", icon: Hotel },
   { name: "Vehicles", href: "/vehicles", icon: Bus },
   { name: "Financial Services", href: "/financial-services", icon: Landmark },
+  { name: "Foreign Currency Exchange", href: "/foreign-currency-exchange", icon: DollarSign },
+  { name: "Send Money Abroad", href: "/send-money-abroad", icon: Send },
+  { name: "Software Development", href: "/software-development", icon: Code2 },
 ];
 
 export default function Navbar() {
@@ -167,27 +171,7 @@ export default function Navbar() {
               className="flex items-center gap-3 z-10"
               aria-label="RJ GROUPS - Home"
             >
-              <motion.div
-                className="flex items-center justify-center rounded-xl"
-                style={{
-                  background: "linear-gradient(135deg, var(--gold), var(--gold-light))",
-                  width: "44px",
-                  height: "44px",
-                }}
-                whileHover={{ scale: 1.05, rotate: 3 }}
-                whileTap={{ scale: 0.95 }}
-                aria-hidden="true"
-              >
-                <span className="font-bold text-xl text-[#080808]">RJ</span>
-              </motion.div>
-              <div className="hidden sm:block">
-                <h1 className="font-bold text-lg" style={{ color: "var(--text-primary)" }}>
-                  RJ GROUPS
-                </h1>
-                <p className="text-xs -mt-0.5" style={{ color: "var(--gold)" }}>
-                  Multi-Service Partner
-                </p>
-              </div>
+              <Logo variant="navbar" />
             </Link>
 
             {/* DESKTOP NAVIGATION */}
@@ -209,7 +193,7 @@ export default function Navbar() {
                         aria-expanded={desktopServicesOpen}
                         aria-controls="services-dropdown"
                         aria-label="Services menu"
-                        className={`dropdown-trigger relative ${desktopServicesOpen || serviceLinks.some((l) => isActive(l.href)) ? "text-[var(--gold)]" : "text-[var(--text-secondary)] hover:text-[var(--gold)]"}`}
+                        className={"dropdown-trigger"}
                         style={{
                           background: desktopServicesOpen || serviceLinks.some((l) => isActive(l.href)) ? "rgba(212, 175, 55, 0.1)" : "transparent",
                         }}

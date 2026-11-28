@@ -5,6 +5,7 @@ import { SectionTitle } from "@/components/ui/section-title";
 import { Input, Textarea } from "@/components/ui/input";
 import { useNotify } from "@/components/ui/notification";
 import { Mail, Phone, MapPin, MessageSquare, ArrowRight, Sparkles, Send, Clock } from "lucide-react";
+import { EMAIL, EMAIL_LINK, PHONE_NUMBERS, PHONE_LINKS, OFFICE_ADDRESS, GOOGLE_MAPS_LINK } from "@/lib/constants";
 
 export default function ContactPage() {
   const { notify } = useNotify();
@@ -66,12 +67,29 @@ export default function ContactPage() {
                 Have questions or need assistance? Our team is ready to help. Reach out through any of the channels below or fill in the form.
               </motion.p>
 
-              {/* QUICK CONTACT */}
-              <motion.div className="mt-8 space-y-4" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}>
-                <ContactItem icon={Mail} title="Email Us" value="info@rj-groups.com" href="mailto:info@rj-groups.com" color="var(--gold)" />
-                <ContactItem icon={Phone} title="Call Us" value="+91 00000 00000" href="tel:+910000000000" color="var(--gold)" />
-                <ContactItem icon={MapPin} title="Visit Us" value="Contact for office location" color="var(--text-muted)" />
-                <ContactItem icon={MessageSquare} title="WhatsApp" value="Chat with us" href="https://wa.me" target="_blank" rel="noopener noreferrer" color="#25D366" />
+              {/* PREMIUM CONTACT INFORMATION CARDS */}
+              <motion.div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}>
+                <ContactInfoCard
+                  icon={Phone}
+                  title="Phone / Enquiries"
+                  color="var(--gold)"
+                  items={PHONE_NUMBERS.map((phone, index) => ({
+                    label: phone,
+                    href: PHONE_LINKS[index],
+                  }))}
+                />
+                <ContactInfoCard
+                  icon={Mail}
+                  title="Email"
+                  color="var(--gold)"
+                  items={[{ label: EMAIL, href: EMAIL_LINK }]}
+                />
+                <ContactInfoCard
+                  icon={MapPin}
+                  title="Office Address"
+                  color="var(--gold)"
+                  items={[{ label: OFFICE_ADDRESS, href: GOOGLE_MAPS_LINK, target: "_blank", rel: "noopener noreferrer" }]}
+                />
               </motion.div>
             </motion.div>
 
@@ -82,15 +100,14 @@ export default function ContactPage() {
               transition={{ duration: 0.8, delay: 0.2 }}
             >
               <motion.div
-                className="relative p-8 rounded-3xl glass-strong"
-                style={{ border: "1px solid rgba(212, 175, 55, 0.2)", background: "rgba(28, 28, 28, 0.9)" }}
+                className="relative p-8 rounded-3xl card-gold-gradient"
               >
                 <motion.div className="mb-8" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
-                  <motion.div className="w-14 h-14 rounded-2xl flex items-center justify-center mb-5" style={{ background: "rgba(212, 175, 55, 0.15)", color: "var(--gold)" }}>
+                  <motion.div className="w-14 h-14 rounded-2xl flex items-center justify-center mb-5 icon-gold-wrapper">
                     <MessageSquare className="h-7 w-7" aria-hidden="true" />
                   </motion.div>
-                  <motion.h2 className="text-2xl font-bold" style={{ color: "var(--text-primary)" }}>Send a Message</motion.h2>
-                  <motion.p className="mt-2" style={{ color: "var(--text-secondary)" }}>Fill in the form and we&apos;ll get back to you within 24 hours.</motion.p>
+                  <motion.h2 className="text-2xl font-bold text-heading-light">Send a Message</motion.h2>
+                  <motion.p className="mt-2 text-body-light">Fill in the form and we&apos;ll get back to you within 24 hours.</motion.p>
                 </motion.div>
 
                 <ContactForm />
@@ -131,23 +148,21 @@ export default function ContactPage() {
             ].map((item, index) => (
               <motion.div
                 key={item.days}
-                className="relative card-hover group p-6 text-center"
-                style={{ background: "var(--card-bg)", border: "1px solid var(--border)" }}
+                className="relative card-hover group p-6 text-center card-light-gold"
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.1 + index * 0.08, duration: 0.5 }}
               >
                 <motion.div
-                  className="w-14 h-14 rounded-xl flex items-center justify-center mx-auto mb-4"
-                  style={{ background: "rgba(212, 175, 55, 0.15)", color: "var(--gold)" }}
+                  className="w-14 h-14 rounded-xl flex items-center justify-center mx-auto mb-4 icon-gold-wrapper"
                   whileHover={{ scale: 1.1, rotate: 5 }}
                   transition={{ duration: 0.3 }}
                 >
                   <item.icon className="h-7 w-7" aria-hidden="true" />
                 </motion.div>
-                <motion.h3 className="text-lg font-bold mb-2" style={{ color: "var(--text-primary)" }}>{item.days}</motion.h3>
-                <motion.p className="text-sm" style={{ color: "var(--text-secondary)" }}>{item.hours}</motion.p>
+                <motion.h3 className="text-lg font-bold mb-2 text-heading-light">{item.days}</motion.h3>
+                <motion.p className="text-sm text-body-light">{item.hours}</motion.p>
               </motion.div>
             ))}
           </motion.div>
@@ -222,24 +237,57 @@ export default function ContactPage() {
   );
 }
 
-function ContactItem({ icon: Icon, title, value, href, target, rel, color }: { icon: React.ComponentType<{ className?: string }>; title: string; value: string; href?: string; target?: string; rel?: string; color: string }) {
+function ContactInfoCard({
+  icon: Icon,
+  title,
+  color,
+  items,
+}: {
+  icon: React.ComponentType<{ className?: string }>;
+  title: string;
+  color: string;
+  items: Array<{ label: string; href?: string; target?: string; rel?: string }>;
+}) {
   return (
-    <motion.div className="flex items-center gap-4 p-4 rounded-xl glass-strong group transition-all duration-300" style={{ border: "1px solid var(--border)" }} whileHover={{ x: 4 }}>
-      <motion.div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: `rgba(212, 175, 55, 0.15)`, color }} whileHover={{ scale: 1.1, rotate: 5 }} transition={{ duration: 0.3 }}>
-        <Icon className="h-5 w-5" aria-hidden="true" />
+    <motion.div
+      className="relative p-6 rounded-2xl card-light-gold group transition-all duration-300"
+      whileHover={{ y: -4 }}
+    >
+      <motion.div
+        className="w-12 h-12 rounded-xl flex items-center justify-center mb-4 icon-gold-wrapper"
+        whileHover={{ scale: 1.1, rotate: 5 }}
+        transition={{ duration: 0.3 }}
+      >
+        <Icon className="h-6 w-6" aria-hidden="true" />
       </motion.div>
-      <div className="flex-1 min-w-0">
-        <p className="text-sm font-medium" style={{ color: "var(--text-primary)" }}>{title}</p>
-        {href ? (
-          <motion.a href={href} target={target} rel={rel} className="text-sm transition-colors group" style={{ color }}>
-            {value}
-            <motion.span className="ml-1 inline-block opacity-0 group-hover:opacity-100">
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </motion.span>
-          </motion.a>
-        ) : (
-          <motion.p className="text-sm" style={{ color: "var(--text-muted)" }}>{value}</motion.p>
-        )}
+
+      <h3 className="text-lg font-bold mb-4 text-heading-light">
+        {title}
+      </h3>
+
+      <div className="space-y-3">
+        {items.map((item, index) => (
+          <motion.div key={index} className="space-y-1" initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.1 + index * 0.05 }}>
+            {item.href ? (
+              <a
+                href={item.href}
+                target={item.target}
+                rel={item.rel}
+                className="flex items-center gap-2 text-sm transition-colors group"
+                style={{ color: "var(--text-secondary)" }}
+              >
+                {item.label}
+                <motion.span className="ml-1 inline-block opacity-0 group-hover:opacity-100" style={{ color }}>
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </motion.span>
+              </a>
+            ) : (
+              <p className="text-sm text-muted-light">
+                {item.label}
+              </p>
+            )}
+          </motion.div>
+        ))}
       </div>
     </motion.div>
   );

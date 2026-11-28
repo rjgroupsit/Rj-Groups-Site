@@ -5,30 +5,39 @@ import Link from "next/link";
 import { SectionTitle } from "@/components/ui/section-title";
 import { ButtonLink } from "@/components/ui/button";
 import { Mail, Phone, MessageSquare, MapPin, ArrowRight, Sparkles } from "lucide-react";
+import { EMAIL, EMAIL_LINK, PHONE_NUMBERS, PHONE_LINKS, OFFICE_ADDRESS, GOOGLE_MAPS_LINK } from "@/lib/constants";
 
 interface ContactDetails {
-  phone: string;
+  phones: readonly string[];
+  phoneLinks: readonly string[];
   email: string;
+  emailLink: string;
+  address: string;
+  mapsLink: string;
   heading: string;
   description: string;
 }
 
 const contactDetails: ContactDetails = {
-  phone: "+91 00000 00000",
-  email: "info@rj-groups.com",
+  phones: PHONE_NUMBERS,
+  phoneLinks: PHONE_LINKS,
+  email: EMAIL,
+  emailLink: EMAIL_LINK,
+  address: OFFICE_ADDRESS,
+  mapsLink: GOOGLE_MAPS_LINK,
   heading: "Let's Make Your Next Move Easy!",
   description: "Looking for reliable services? RJ GROUPS is here to help. Connect with our team and discover solutions that match your requirements.",
 };
 
 const validateContactDetails = (details: ContactDetails): boolean => {
-  const validPhone = /^\+?[0-9\s()-]{10,18}$/.test(details.phone.trim());
+  const validPhone = details.phones.length > 0 && details.phones.every((p) => /^\+?[0-9\s()-]{10,18}$/.test(p.trim()));
   const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(details.email.trim());
   const validHeading = details.heading.trim().length >= 5;
   const validDescription = details.description.trim().length >= 20;
   return validPhone && validEmail && validHeading && validDescription;
 };
 
-const phoneNumber = contactDetails.phone.replace(/[^\d+]/g, "");
+const primaryPhoneNumber = PHONE_NUMBERS[0].replace(/[^\d+]/g, "");
 
 export default function ContactCTA() {
   const isValid = validateContactDetails(contactDetails);
@@ -105,48 +114,40 @@ export default function ContactCTA() {
 
               {/* RIGHT CONTACT CARD */}
               <motion.div
-                className="relative p-7 lg:p-10 rounded-3xl glass-strong"
-                style={{
-                  background: "rgba(23, 23, 23, 0.9)",
-                  border: "1px solid rgba(255, 106, 0, 0.2)",
-                  boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.5)",
-                }}
+                className="relative p-7 lg:p-10 rounded-3xl card-gold-gradient"
                 initial={{ opacity: 0, x: 30 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.3, duration: 0.6 }}
               >
                 <motion.div className="mb-8" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}>
                   <motion.div
-                    className="w-14 h-14 rounded-2xl flex items-center justify-center text-3xl mb-5"
-                    style={{ background: "rgba(255, 106, 0, 0.15)", color: "var(--primary-orange)" }}
+                    className="w-14 h-14 rounded-2xl flex items-center justify-center text-3xl mb-5 icon-gold-wrapper"
                     whileHover={{ scale: 1.05, rotate: 3 }}
                     transition={{ duration: 0.3 }}
                   >
                     <Mail className="h-7 w-7" aria-hidden="true" />
                   </motion.div>
 
-                  <motion.h3 className="text-2xl font-bold" style={{ color: "var(--text-primary)" }}>
+                  <motion.h3 className="text-2xl font-bold text-heading-light">
                     Talk to Our Team
                   </motion.h3>
 
-                  <motion.p className="text-gray-600 mt-3 leading-relaxed" style={{ color: "var(--text-secondary)", lineHeight: 1.7 }}>
+                  <motion.p className="mt-3 leading-relaxed text-body-light">
                     Have questions or need assistance? Reach out to us using the contact details below.
                   </motion.p>
                 </motion.div>
 
                 {/* EMAIL */}
                 <motion.a
-                  href={`mailto:${contactDetails.email}`}
-                  className="flex items-center gap-4 p-4 rounded-xl transition-all duration-300 group mb-4"
-                  style={{ background: "rgba(255, 255, 255, 0.03)", border: "1px solid var(--border)" }}
-                  whileHover={{ x: 4, background: "rgba(255, 106, 0, 0.1)", borderColor: "rgba(255, 106, 0, 0.3)" }}
+                  href={contactDetails.emailLink}
+                  className="flex items-center gap-4 p-4 rounded-xl transition-all duration-300 group mb-4 card-inner-white"
+                  whileHover={{ x: 4 }}
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.5 }}
                 >
                   <motion.div
-                    className="w-12 h-12 rounded-xl flex items-center justify-center text-xl shrink-0"
-                    style={{ background: "rgba(255, 106, 0, 0.15)", color: "var(--primary-orange)" }}
+                    className="w-12 h-12 rounded-xl flex items-center justify-center text-xl shrink-0 icon-gold-wrapper"
                     whileHover={{ scale: 1.1, rotate: 5 }}
                     transition={{ duration: 0.3 }}
                   >
@@ -154,28 +155,25 @@ export default function ContactCTA() {
                   </motion.div>
 
                   <div className="min-w-0">
-                    <motion.p className="text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--text-muted)" }}>
+                    <motion.p className="text-xs font-semibold uppercase tracking-wide text-muted-light">
                       Email Us
                     </motion.p>
-                    <motion.p className="font-semibold break-all group-hover:opacity-80" style={{ color: "var(--primary-orange)" }}>
+                    <motion.p className="font-semibold break-all group-hover:opacity-80" style={{ color: "var(--gold)" }}>
                       {contactDetails.email}
                     </motion.p>
                   </div>
                 </motion.a>
 
                 {/* PHONE */}
-                <motion.a
-                  href={`tel:${phoneNumber}`}
-                  className="flex items-center gap-4 p-4 rounded-xl transition-all duration-300 group mb-4"
-                  style={{ background: "rgba(255, 255, 255, 0.03)", border: "1px solid var(--border)" }}
-                  whileHover={{ x: 4, background: "rgba(255, 106, 0, 0.1)", borderColor: "rgba(255, 106, 0, 0.3)" }}
+                <motion.div
+                  className="flex items-start gap-4 p-4 rounded-xl transition-all duration-300 group mb-4 card-inner-white"
+                  whileHover={{ x: 4 }}
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.6 }}
                 >
                   <motion.div
-                    className="w-12 h-12 rounded-xl flex items-center justify-center text-xl shrink-0"
-                    style={{ background: "rgba(255, 106, 0, 0.15)", color: "var(--primary-orange)" }}
+                    className="w-12 h-12 rounded-xl flex items-center justify-center text-xl shrink-0 icon-gold-wrapper"
                     whileHover={{ scale: 1.1, rotate: 5 }}
                     transition={{ duration: 0.3 }}
                   >
@@ -183,23 +181,32 @@ export default function ContactCTA() {
                   </motion.div>
 
                   <div>
-                    <motion.p className="text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--text-muted)" }}>
-                      Call Us
+                    <motion.p className="text-xs font-semibold uppercase tracking-wide text-muted-light">
+                      Phone / Enquiries
                     </motion.p>
-                    <motion.p className="font-semibold group-hover:opacity-80" style={{ color: "var(--primary-orange)" }}>
-                      {contactDetails.phone}
-                    </motion.p>
+                    <div className="space-y-1 mt-1">
+                      {contactDetails.phones.map((phone, index) => (
+                        <motion.a
+                          key={phone}
+                          href={contactDetails.phoneLinks[index]}
+                          className="font-semibold break-all group-hover:opacity-80 transition-colors block"
+                          style={{ color: "var(--gold)" }}
+                          whileHover={{ x: 2 }}
+                        >
+                          {phone}
+                        </motion.a>
+                      ))}
+                    </div>
                   </div>
-                </motion.a>
+                </motion.div>
 
                 {/* WHATSAPP */}
                 <motion.a
                   href="https://wa.me"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-4 p-4 rounded-xl transition-all duration-300 group mb-6"
-                  style={{ background: "rgba(255, 255, 255, 0.03)", border: "1px solid var(--border)" }}
-                  whileHover={{ x: 4, background: "rgba(37, 211, 102, 0.1)", borderColor: "rgba(37, 211, 102, 0.3)" }}
+                  className="flex items-center gap-4 p-4 rounded-xl transition-all duration-300 group mb-6 card-inner-white"
+                  whileHover={{ x: 4 }}
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.7 }}
@@ -214,7 +221,7 @@ export default function ContactCTA() {
                   </motion.div>
 
                   <div>
-                    <motion.p className="text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--text-muted)" }}>
+                    <motion.p className="text-xs font-semibold uppercase tracking-wide text-muted-light">
                       WhatsApp Support
                     </motion.p>
                     <motion.p className="font-semibold group-hover:opacity-80" style={{ color: "#25D366" }}>
@@ -228,7 +235,7 @@ export default function ContactCTA() {
                   <motion.div className="w-8 h-8 rounded-full flex items-center justify-center" style={{ background: "rgba(37, 211, 102, 0.15)", color: "#25D366" }}>
                     <Sparkles className="h-4 w-4" aria-hidden="true" />
                   </motion.div>
-                  <motion.p className="text-sm" style={{ color: "var(--text-secondary)" }}>
+                  <motion.p className="text-sm text-body-light">
                     We are ready to assist with your enquiries.
                   </motion.p>
                 </motion.div>
@@ -245,9 +252,12 @@ export default function ContactCTA() {
             >
               <QuickContactCard
                 title="Visit Us"
-                description="Contact us for our office location"
+                description={contactDetails.address}
                 icon={MapPin}
                 color="var(--primary-orange)"
+                href={contactDetails.mapsLink}
+                target="_blank"
+                rel="noopener noreferrer"
                 delay={0}
               />
               <QuickContactCard
@@ -255,15 +265,15 @@ export default function ContactCTA() {
                 description={contactDetails.email}
                 icon={Mail}
                 color="var(--primary-orange)"
-                href={`mailto:${contactDetails.email}`}
+                href={contactDetails.emailLink}
                 delay={0.1}
               />
               <QuickContactCard
                 title="Call Us"
-                description={contactDetails.phone}
+                description={contactDetails.phones.join(", ")}
                 icon={Phone}
                 color="var(--primary-orange)"
-                href={`tel:${phoneNumber}`}
+                href={contactDetails.phoneLinks[0]}
                 delay={0.2}
               />
             </motion.div>
@@ -274,34 +284,32 @@ export default function ContactCTA() {
   );
 }
 
-function QuickContactCard({ title, description, icon: Icon, color, href, delay }: { title: string; description: string; icon: React.ComponentType<{ className?: string }>; color: string; href?: string; delay: number }) {
+function QuickContactCard({ title, description, icon: Icon, color, href, target, rel, delay }: { title: string; description: string; icon: React.ComponentType<{ className?: string }>; color: string; href?: string; target?: string; rel?: string; delay: number }) {
   return (
     <motion.div
-      className={`relative p-6 rounded-2xl glass-strong group transition-all duration-300 ${href ? "cursor-pointer" : ""}`}
-      style={{ border: "1px solid var(--border)" }}
+      className={`relative p-6 rounded-2xl card-light-gold group transition-all duration-300 ${href ? "cursor-pointer" : ""}`}
       whileHover={{ y: -4 }}
       initial={{ opacity: 0, y: 30 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.5 + delay, duration: 0.5 }}
     >
       <motion.div
-        className="w-12 h-12 rounded-xl flex items-center justify-center mb-4"
-        style={{ background: `rgba(255, 106, 0, 0.15)`, color }}
+        className="w-12 h-12 rounded-xl flex items-center justify-center mb-4 icon-gold-wrapper"
         whileHover={{ scale: 1.1, rotate: 5 }}
         transition={{ duration: 0.3 }}
       >
         <Icon className="h-6 w-6" aria-hidden="true" />
       </motion.div>
 
-      <motion.h3 className="font-bold mb-2" style={{ color: "var(--text-primary)" }}>
+      <motion.h3 className="font-bold mb-2 text-heading-light">
         {title}
       </motion.h3>
 
       {href ? (
         <motion.a
           href={href}
-          target={href.startsWith("http") ? "_blank" : undefined}
-          rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
+          target={target}
+          rel={rel}
           className="text-sm transition-colors group"
           style={{ color: "var(--text-secondary)" }}
         >
@@ -314,7 +322,7 @@ function QuickContactCard({ title, description, icon: Icon, color, href, delay }
           </motion.span>
         </motion.a>
       ) : (
-        <motion.p className="text-sm" style={{ color: "var(--text-muted)" }}>
+        <motion.p className="text-sm text-muted-light">
           {description}
         </motion.p>
       )}
