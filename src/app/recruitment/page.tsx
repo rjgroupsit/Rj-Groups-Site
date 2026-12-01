@@ -3,10 +3,120 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { SectionTitle } from "@/components/ui/section-title";
-import { Button } from "@/components/ui/button";
-import { Input, Textarea, Select, Checkbox } from "@/components/ui/input";
+import { Button, ButtonLink } from "@/components/ui/button";
+import { Input, Select, Checkbox } from "@/components/ui/input";
 import { useNotify } from "@/components/ui/notification";
-import { Briefcase, ArrowRight, Check, Sparkles, Users } from "lucide-react";
+import {
+  Briefcase,
+  ArrowRight,
+  Check,
+  Sparkles,
+  Users,
+  Code2,
+  GraduationCap,
+  Headphones,
+  TrendingUp,
+  MapPin,
+  Clock,
+  Upload,
+  FileCheck,
+} from "lucide-react";
+
+interface JobOpening {
+  id: string;
+  title: string;
+  category: "Tech & Training" | "BPO & Growth";
+  location: string;
+  type: string;
+  experience: string;
+  summary: string;
+  skills: string[];
+  icon: typeof Code2;
+  featured?: boolean;
+}
+
+const jobOpenings: JobOpening[] = [
+  {
+    id: "fullstack-trainer",
+    title: "Full-Stack Developer & Student Trainer (React & Python)",
+    category: "Tech & Training",
+    location: "On-site · Kuzhithurai",
+    type: "Full-Time",
+    experience: "1–4 Years",
+    summary:
+      "Build production web applications with React and Python while mentoring and training students through hands-on coding labs, live projects, and interview readiness.",
+    skills: ["React.js", "Next.js", "Python", "Django / FastAPI", "Student Mentoring"],
+    icon: GraduationCap,
+    featured: true,
+  },
+  {
+    id: "fullstack-dev",
+    title: "Full-Stack Developer (React & Python)",
+    category: "Tech & Training",
+    location: "On-site · Kuzhithurai",
+    type: "Full-Time",
+    experience: "1–3 Years",
+    summary:
+      "Design, develop, and maintain scalable client web platforms, REST APIs, and responsive user interfaces using React, TypeScript, and Python.",
+    skills: ["React.js", "TypeScript", "Python", "REST APIs", "PostgreSQL / MySQL"],
+    icon: Code2,
+    featured: true,
+  },
+  {
+    id: "bpo-lead-gen",
+    title: "BPO Executive — Lead Generation",
+    category: "BPO & Growth",
+    location: "On-site · Kuzhithurai",
+    type: "Full-Time",
+    experience: "0–3 Years",
+    summary:
+      "Drive outbound and inbound lead generation, qualify business prospects, schedule client consultations, and maintain accurate CRM pipelines across RJ GROUPS verticals.",
+    skills: ["Lead Generation", "Outbound Calling", "CRM Tracking", "Communication"],
+    icon: Headphones,
+    featured: true,
+  },
+  {
+    id: "telecalling-support",
+    title: "Telecalling & Customer Support Executive",
+    category: "BPO & Growth",
+    location: "On-site · Kuzhithurai",
+    type: "Full-Time",
+    experience: "Fresher / 0–2 Years",
+    summary:
+      "Handle client enquiries across travel, recruitment, and consultancy services, conduct follow-up calls, and ensure timely customer onboarding.",
+    skills: ["Voice Support", "Client Follow-up", "Tamil & English", "Customer Care"],
+    icon: Users,
+  },
+  {
+    id: "bd-executive",
+    title: "Business Development & Client Relations Executive",
+    category: "BPO & Growth",
+    location: "On-site · Kuzhithurai",
+    type: "Full-Time",
+    experience: "1–3 Years",
+    summary:
+      "Convert qualified leads into active accounts, prepare service proposals, coordinate client meetings, and expand corporate partnerships.",
+    skills: ["Client Conversion", "B2B Outreach", "Negotiation", "Pipeline Growth"],
+    icon: TrendingUp,
+  },
+  {
+    id: "junior-react-python",
+    title: "Junior React / Python Developer",
+    category: "Tech & Training",
+    location: "On-site · Kuzhithurai",
+    type: "Full-Time",
+    experience: "Fresher / 0–1 Year",
+    summary:
+      "Support senior engineers on live React and Python web modules, assist in student practical sessions, and participate in code reviews and testing.",
+    skills: ["HTML/CSS/JS", "React Basics", "Python", "Git", "Problem Solving"],
+    icon: Briefcase,
+  },
+];
+
+const positionOptions = [
+  ...jobOpenings.map((job) => ({ value: job.title, label: job.title })),
+  { value: "General Recruitment / Other Opportunities", label: "General Recruitment / Other Opportunities" },
+];
 
 interface RecruitmentForm {
   name: string;
@@ -16,6 +126,7 @@ interface RecruitmentForm {
   gender: string;
   qualification: string;
   experience: string;
+  position: string;
   skills: string;
   resume: File | null;
   privacyAccepted: boolean;
@@ -29,6 +140,7 @@ interface FormErrors {
   gender?: string;
   qualification?: string;
   experience?: string;
+  position?: string;
   skills?: string;
   resume?: string;
   privacyAccepted?: string;
@@ -45,20 +157,21 @@ const qualifications = [
   { value: "10th", label: "10th" },
   { value: "12th", label: "12th" },
   { value: "Diploma", label: "Diploma" },
-  { value: "UG", label: "Undergraduate" },
-  { value: "PG", label: "Postgraduate" },
+  { value: "UG", label: "Undergraduate (UG)" },
+  { value: "PG", label: "Postgraduate (PG)" },
   { value: "Other", label: "Other" },
 ];
 
 const experiences = [
   { value: "Fresher", label: "Fresher" },
-  { value: "0-1 Years", label: "0-1 Years" },
-  { value: "1-3 Years", label: "1-3 Years" },
-  { value: "3-5 Years", label: "3-5 Years" },
+  { value: "0-1 Years", label: "0–1 Years" },
+  { value: "1-3 Years", label: "1–3 Years" },
+  { value: "3-5 Years", label: "3–5 Years" },
   { value: "5+ Years", label: "5+ Years" },
 ];
 
 export default function RecruitmentPage() {
+  const [roleFilter, setRoleFilter] = useState<"All" | "Tech & Training" | "BPO & Growth">("All");
   const [formData, setFormData] = useState<RecruitmentForm>({
     name: "",
     email: "",
@@ -67,6 +180,7 @@ export default function RecruitmentPage() {
     gender: "",
     qualification: "",
     experience: "",
+    position: "",
     skills: "",
     resume: null,
     privacyAccepted: false,
@@ -76,13 +190,26 @@ export default function RecruitmentPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { notify } = useNotify();
 
+  const filteredJobs = jobOpenings.filter((job) =>
+    roleFilter === "All" ? true : job.category === roleFilter
+  );
+
+  const handleApplyForRole = (roleTitle: string) => {
+    setFormData((prev) => ({ ...prev, position: roleTitle }));
+    setErrors((prev) => ({ ...prev, position: undefined }));
+    const el = document.getElementById("application-form");
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
   const validate = (): boolean => {
     const newErrors: FormErrors = {};
 
     if (!formData.name.trim()) {
       newErrors.name = "Full name is required";
-    } else if (!/^[A-Za-z\s]{3,50}$/.test(formData.name.trim())) {
-      newErrors.name = "Name must contain 3-50 letters only";
+    } else if (!/^[A-Za-z.\s-]{3,60}$/.test(formData.name.trim())) {
+      newErrors.name = "Enter a valid full name (at least 3 characters)";
     }
 
     if (!formData.email.trim()) {
@@ -104,6 +231,7 @@ export default function RecruitmentPage() {
       newErrors.age = "Age must be between 18 and 60";
     }
 
+    if (!formData.position) newErrors.position = "Please select a position";
     if (!formData.gender) newErrors.gender = "Please select your gender";
     if (!formData.qualification) newErrors.qualification = "Please select qualification";
     if (!formData.experience) newErrors.experience = "Please select experience";
@@ -112,10 +240,6 @@ export default function RecruitmentPage() {
       newErrors.skills = "Skills are required";
     } else if (formData.skills.trim().length < 2) {
       newErrors.skills = "Enter at least 2 characters";
-    } else if (formData.skills.trim().length > 200) {
-      newErrors.skills = "Skills cannot exceed 200 characters";
-    } else if (!/^[A-Za-z0-9+#.,\s-]+$/.test(formData.skills.trim())) {
-      newErrors.skills = "Enter valid skills";
     }
 
     if (!formData.resume) {
@@ -146,11 +270,13 @@ export default function RecruitmentPage() {
   ) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
+    setErrors((prev) => ({ ...prev, [name]: undefined }));
   };
 
   const handleResume = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0] || null;
     setFormData((prev) => ({ ...prev, resume: file }));
+    setErrors((prev) => ({ ...prev, resume: undefined }));
   };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -158,16 +284,12 @@ export default function RecruitmentPage() {
     if (!validate()) return;
 
     setIsSubmitting(true);
-
-    // Simulate form submission
-    await new Promise((resolve) => setTimeout(resolve, 1500));
-
-    console.log("Recruitment Form:", formData);
+    await new Promise((resolve) => setTimeout(resolve, 1000));
 
     notify({
       type: "success",
       title: "Application Submitted",
-      message: "Your application has been submitted successfully! We will contact you soon.",
+      message: `Thank you for applying for ${formData.position}. Our HR team will contact you soon.`,
       duration: 5000,
     });
 
@@ -179,6 +301,7 @@ export default function RecruitmentPage() {
       gender: "",
       qualification: "",
       experience: "",
+      position: "",
       skills: "",
       resume: null,
       privacyAccepted: false,
@@ -191,187 +314,289 @@ export default function RecruitmentPage() {
   return (
     <main className="min-h-screen flex flex-col" style={{ background: "var(--background)" }}>
       {/* HERO SECTION */}
-      <section className="relative isolate overflow-hidden pt-32 lg:pt-40 pb-16 lg:pb-20" style={{ background: "var(--background)" }} aria-labelledby="recruitment-hero-heading">
+      <section
+        className="relative isolate overflow-hidden pt-10 lg:pt-14 pb-12 lg:pb-16"
+        style={{ background: "var(--background)" }}
+        aria-labelledby="recruitment-hero-heading"
+      >
         <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
-          <div className="orb-glow" style={{ background: "var(--primary-orange)", width: "500px", height: "500px", top: "-100px", right: "-100px", opacity: 0.15 }} />
-          <div className="orb-glow" style={{ background: "var(--secondary-orange)", width: "400px", height: "400px", bottom: "-50px", left: "-50px", opacity: 0.1 }} />
+          <div className="orb-glow orb-gold" style={{ opacity: 0.14 }} />
+          <div className="orb-glow orb-gold-2" style={{ opacity: 0.1 }} />
         </div>
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: 0.5 }}
             className="max-w-3xl"
           >
-            <motion.div
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6"
-              style={{
-                background: "rgba(255, 106, 0, 0.15)",
-                border: "1px solid rgba(255, 106, 0, 0.3)",
-                color: "var(--primary-orange)",
-              }}
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.1 }}
-            >
-              <motion.span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-orange-500 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-orange-500" />
-              </motion.span>
-              <span className="text-sm font-semibold">Career Opportunities</span>
-            </motion.div>
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full mb-5 bg-[#d4af37]/12 border border-[#d4af37]/30 text-[#f3d56f]">
+              <span className="relative flex h-1.5 w-1.5">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#d4af37] opacity-75" />
+                <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[#d4af37]" />
+              </span>
+              <span className="text-xs font-semibold uppercase tracking-wider">
+                Careers &amp; Recruitment — Kuzhithurai Office
+              </span>
+            </div>
 
-            <motion.h1
+            <h1
               id="recruitment-hero-heading"
-              className="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight"
-              style={{ color: "var(--text-primary)" }}
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2, duration: 0.6 }}
+              className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold leading-tight tracking-tight text-white"
             >
-              Recruitment
-              <br />
-              <span className="gradient-text-orange block">Services</span>
-            </motion.h1>
+              Build Your Career With <span className="gradient-gold-text">RJ GROUPS</span>
+            </h1>
 
-            <motion.p
-              className="mt-6 max-w-xl text-base sm:text-lg leading-relaxed"
-              style={{ color: "var(--text-secondary)", lineHeight: 1.7 }}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 }}
-            >
-              Professional recruitment and employment support connecting candidates with opportunities. Submit your application and let us help you find the right career path.
-            </motion.p>
+            <p className="mt-4 max-w-2xl text-sm sm:text-base leading-relaxed text-[#b8b8b8]">
+              We are actively hiring on-site talent at our Kuzhithurai office for Full-Stack
+              Developers, React &amp; Python Student Trainers, and BPO Lead Generation &amp; Client
+              Relations roles, alongside our dedicated placement services.
+            </p>
+
+            <div className="mt-6 flex flex-wrap gap-3">
+              <ButtonLink
+                href="#open-positions"
+                variant="gold"
+                size="md"
+                rightIcon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
+              >
+                View Open Positions
+              </ButtonLink>
+              <ButtonLink href="#application-form" variant="outline" size="md">
+                Submit Your Resume
+              </ButtonLink>
+            </div>
           </motion.div>
         </div>
       </section>
 
-      {/* APPLICATION FORM */}
-      <section className="relative section-padding" style={{ background: "var(--secondary-bg)" }} aria-labelledby="application-heading">
+      {/* OPEN POSITIONS SECTION */}
+      <section
+        id="open-positions"
+        className="relative section-padding scroll-mt-20"
+        style={{ background: "var(--secondary-bg)" }}
+        aria-labelledby="openings-heading"
+      >
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.8 }}
-          >
-            <div className="max-w-2xl mx-auto">
-              <SectionTitle
-                badge="Apply Now"
-                title="Recruitment Application"
-                subtitle="Fill in your details below and our team will review your application. All fields marked with * are required."
-                alignment="center"
-                headingLevel={2}
-              />
-            </div>
-          </motion.div>
+          <SectionTitle
+            badge="We Are Hiring"
+            title="Current Job Openings"
+            subtitle="All listed openings are full-time, on-site positions at our Kuzhithurai, Kanyakumari District office."
+            headingLevel={2}
+          />
 
-          <motion.div
-            className="mt-12 max-w-2xl mx-auto"
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-          >
-            <form onSubmit={handleSubmit} noValidate className="space-y-6 card-light-gold p-8 lg:p-10 rounded-3xl">
+          {/* Role Filter Pills */}
+          <div className="flex flex-wrap justify-center gap-3 mt-7">
+            {(["All", "Tech & Training", "BPO & Growth"] as const).map((tab) => (
+              <button
+                key={tab}
+                type="button"
+                onClick={() => setRoleFilter(tab)}
+                className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
+                  roleFilter === tab
+                    ? "bg-gradient-to-r from-[#d4af37] to-[#f3d56f] text-[#080808] shadow-md"
+                    : "bg-[#151515] text-[#b8b8b8] border border-[#d4af37]/25 hover:border-[#d4af37] hover:text-white"
+                }`}
+              >
+                {tab === "All" ? "All Open Roles" : tab}
+              </button>
+            ))}
+          </div>
+
+          {/* Openings Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mt-8">
+            {filteredJobs.map((job) => (
+              <article
+                key={job.id}
+                className="relative card-hover p-5 lg:p-6 card-light-gold flex flex-col h-full"
+              >
+                <div className="flex items-start justify-between gap-3 mb-4">
+                  <div className="w-11 h-11 rounded-xl flex items-center justify-center icon-gold-wrapper shrink-0">
+                    <job.icon className="h-5 w-5" aria-hidden="true" />
+                  </div>
+                  <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#d4af37]/12 border border-[#d4af37]/30 text-[#f3d56f]">
+                    {job.category}
+                  </span>
+                </div>
+
+                <h3 className="text-lg font-bold text-white leading-snug mb-2">{job.title}</h3>
+
+                <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-[#a8a8a8] mb-3">
+                  <span className="inline-flex items-center gap-1">
+                    <MapPin className="h-3.5 w-3.5 text-[#d4af37]" aria-hidden="true" />
+                    {job.location}
+                  </span>
+                  <span className="inline-flex items-center gap-1">
+                    <Clock className="h-3.5 w-3.5 text-[#d4af37]" aria-hidden="true" />
+                    {job.type} · {job.experience}
+                  </span>
+                </div>
+
+                <p className="text-sm text-[#b8b8b8] leading-relaxed mb-4 flex-1">{job.summary}</p>
+
+                <div className="flex flex-wrap gap-1.5 mb-5">
+                  {job.skills.map((skill) => (
+                    <span
+                      key={skill}
+                      className="px-2.5 py-0.5 rounded-md text-[11px] font-medium bg-[#0c0c0c] border border-[#d4af37]/20 text-[#d6d6d6]"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => handleApplyForRole(job.title)}
+                  className="service-cta mt-auto cursor-pointer"
+                >
+                  <span>Apply for this Role</span>
+                  <span className="service-cta-arrow">
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                </button>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* APPLICATION FORM */}
+      <section
+        id="application-form"
+        className="relative section-padding scroll-mt-20"
+        style={{ background: "var(--background)" }}
+        aria-labelledby="application-heading"
+      >
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl mx-auto">
+            <SectionTitle
+              badge="Apply Now"
+              title="Career & Recruitment Application"
+              subtitle="Fill in your details below to apply for an open role or register for recruitment opportunities."
+              alignment="center"
+              headingLevel={2}
+            />
+          </div>
+
+          <div className="mt-8 max-w-3xl mx-auto">
+            <form
+              onSubmit={handleSubmit}
+              noValidate
+              className="space-y-5 card-gold-gradient p-6 sm:p-8 rounded-2xl"
+            >
+              <div className="grid sm:grid-cols-2 gap-4">
+                <Input
+                  label="Full Name *"
+                  name="name"
+                  value={formData.name}
+                  onChange={handleChange}
+                  placeholder="Enter full name"
+                  maxLength={60}
+                  error={errors.name}
+                  required
+                />
+                <Input
+                  label="Email Address *"
+                  type="email"
+                  name="email"
+                  value={formData.email}
+                  onChange={handleChange}
+                  placeholder="example@gmail.com"
+                  error={errors.email}
+                  required
+                />
+              </div>
+
+              <div className="grid sm:grid-cols-2 gap-4">
+                <Input
+                  label="Mobile Number *"
+                  type="tel"
+                  name="phone"
+                  value={formData.phone}
+                  onChange={handleChange}
+                  placeholder="10-digit mobile number"
+                  maxLength={10}
+                  inputMode="numeric"
+                  error={errors.phone}
+                  required
+                />
+                <Input
+                  label="Age *"
+                  type="number"
+                  name="age"
+                  value={formData.age}
+                  onChange={handleChange}
+                  placeholder="Enter your age (18–60)"
+                  min={18}
+                  max={60}
+                  error={errors.age}
+                  required
+                />
+              </div>
+
+              <div className="grid sm:grid-cols-2 gap-4">
+                <Select
+                  label="Position Applying For *"
+                  name="position"
+                  value={formData.position}
+                  onChange={handleChange}
+                  options={positionOptions}
+                  placeholder="Select Role / Position"
+                  error={errors.position}
+                  required
+                />
+                <Select
+                  label="Work Experience *"
+                  name="experience"
+                  value={formData.experience}
+                  onChange={handleChange}
+                  options={experiences}
+                  placeholder="Select Experience"
+                  error={errors.experience}
+                  required
+                />
+              </div>
+
+              <div className="grid sm:grid-cols-2 gap-4">
+                <Select
+                  label="Gender *"
+                  name="gender"
+                  value={formData.gender}
+                  onChange={handleChange}
+                  options={genders}
+                  placeholder="Select Gender"
+                  error={errors.gender}
+                  required
+                />
+                <Select
+                  label="Qualification *"
+                  name="qualification"
+                  value={formData.qualification}
+                  onChange={handleChange}
+                  options={qualifications}
+                  placeholder="Select Qualification"
+                  error={errors.qualification}
+                  required
+                />
+              </div>
+
               <Input
-                label="Full Name *"
-                name="name"
-                value={formData.name}
-                onChange={handleChange}
-                placeholder="Enter full name"
-                maxLength={50}
-                error={errors.name}
-                required
-              />
-
-              <Input
-                label="Email Address *"
-                type="email"
-                name="email"
-                value={formData.email}
-                onChange={handleChange}
-                placeholder="example@gmail.com"
-                error={errors.email}
-                required
-              />
-
-              <Input
-                label="Mobile Number *"
-                type="tel"
-                name="phone"
-                value={formData.phone}
-                onChange={handleChange}
-                placeholder="10-digit mobile number"
-                maxLength={10}
-                inputMode="numeric"
-                error={errors.phone}
-                required
-              />
-
-              <Input
-                label="Age *"
-                type="number"
-                name="age"
-                value={formData.age}
-                onChange={handleChange}
-                placeholder="Enter your age"
-                min={18}
-                max={60}
-                error={errors.age}
-                required
-              />
-
-              <Select
-                label="Gender *"
-                name="gender"
-                value={formData.gender}
-                onChange={handleChange}
-                options={genders}
-                placeholder="Select Gender"
-                error={errors.gender}
-                required
-              />
-
-              <Select
-                label="Qualification *"
-                name="qualification"
-                value={formData.qualification}
-                onChange={handleChange}
-                options={qualifications}
-                placeholder="Select Qualification"
-                error={errors.qualification}
-                required
-              />
-
-              <Select
-                label="Work Experience *"
-                name="experience"
-                value={formData.experience}
-                onChange={handleChange}
-                options={experiences}
-                placeholder="Select Experience"
-                error={errors.experience}
-                required
-              />
-
-              <Input
-                label="Skills *"
+                label="Key Skills *"
                 name="skills"
                 value={formData.skills}
                 onChange={handleChange}
-                placeholder="React, Java, Python, Node.js"
+                placeholder="e.g., React, Python, Django, Lead Generation, Telecalling"
                 maxLength={200}
                 error={errors.skills}
                 required
                 helperText={`${formData.skills.length}/200 characters`}
               />
 
-              <div className="space-y-2">
-                <label className="block text-sm font-medium mb-2" style={{ color: "var(--text-primary)" }}>
-                  Upload Resume *
+              <div className="space-y-1.5">
+                <label className="block text-sm font-medium text-white/90">
+                  Upload Resume <span className="text-[#d4af37]">*</span>
                 </label>
                 <div className="relative">
                   <input
@@ -379,114 +604,134 @@ export default function RecruitmentPage() {
                     name="resume"
                     accept=".pdf,.doc,.docx"
                     onChange={handleResume}
-                    className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+                    className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
                     aria-describedby="resume-error"
                   />
-                  <div className={`flex flex-col items-center justify-center p-8 rounded-xl border-2 border-dashed transition-all duration-300 ${errors.resume ? "border-[var(--primary-orange)]" : "border-[var(--border)]"}`}
-                    style={{ background: "rgba(255, 255, 255, 0.03)", color: "var(--text-secondary)" }}
+                  <div
+                    className={`flex flex-col items-center justify-center p-6 rounded-xl border-2 border-dashed transition-colors ${
+                      errors.resume
+                        ? "border-amber-400 bg-amber-500/5"
+                        : formData.resume
+                          ? "border-[#d4af37] bg-[#d4af37]/10"
+                          : "border-[#d4af37]/30 bg-[#0c0c0c] hover:border-[#d4af37]/60"
+                    }`}
                   >
-                    <motion.div className="w-12 h-12 rounded-xl mb-3 flex items-center justify-center" style={{ background: "rgba(255, 106, 0, 0.15)", color: "var(--primary-orange)" }}>
-                      <Briefcase className="h-6 w-6" aria-hidden="true" />
-                    </motion.div>
-                    <p className="font-medium">Drag & drop your resume here</p>
-                    <p className="text-sm text-[var(--text-muted)]">or click to browse</p>
-                    <p className="text-xs text-[var(--text-muted)] mt-1">PDF, DOC, DOCX (Maximum 5 MB)</p>
+                    <div className="w-10 h-10 rounded-xl mb-2.5 flex items-center justify-center icon-gold-wrapper">
+                      {formData.resume ? (
+                        <FileCheck className="h-5 w-5" aria-hidden="true" />
+                      ) : (
+                        <Upload className="h-5 w-5" aria-hidden="true" />
+                      )}
+                    </div>
+                    {formData.resume ? (
+                      <>
+                        <p className="text-sm font-semibold text-[#f3d56f]">{formData.resume.name}</p>
+                        <p className="text-xs text-[#888888] mt-0.5">
+                          Click to replace file ({(formData.resume.size / 1024).toFixed(0)} KB)
+                        </p>
+                      </>
+                    ) : (
+                      <>
+                        <p className="text-sm font-medium text-white">
+                          Drag &amp; drop your resume here, or click to browse
+                        </p>
+                        <p className="text-xs text-[#888888] mt-1">PDF, DOC, DOCX (Maximum 5 MB)</p>
+                      </>
+                    )}
                   </div>
                 </div>
                 {errors.resume && (
-                  <motion.p id="resume-error" className="text-sm" style={{ color: "var(--primary-orange)" }} initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} role="alert">
+                  <p id="resume-error" className="text-xs text-amber-400" role="alert">
                     {errors.resume}
-                  </motion.p>
+                  </p>
                 )}
               </div>
 
               <Checkbox
                 label="I agree to the Privacy Policy and Terms of Service"
-                description="By submitting this form, you consent to us processing your personal data in accordance with our privacy policy."
+                description="By submitting this form, you consent to RJ GROUPS processing your application details."
                 name="privacyAccepted"
                 checked={formData.privacyAccepted}
-                onChange={(e) => setFormData((prev) => ({ ...prev, privacyAccepted: e.target.checked }))}
+                onChange={(e) => {
+                  setFormData((prev) => ({ ...prev, privacyAccepted: e.target.checked }));
+                  setErrors((prev) => ({ ...prev, privacyAccepted: undefined }));
+                }}
+                error={errors.privacyAccepted}
               />
 
-              <motion.div
-                className="pt-4"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.3 }}
-              >
+              <div className="pt-2">
                 <Button
                   type="submit"
                   variant="gold"
                   size="lg"
                   fullWidth
                   loading={isSubmitting}
-                  rightIcon={<ArrowRight className="h-5 w-5" aria-hidden="true" />}
+                  rightIcon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
                 >
                   {isSubmitting ? "Submitting..." : "Submit Application"}
                 </Button>
-              </motion.div>
+              </div>
             </form>
-          </motion.div>
+          </div>
         </div>
       </section>
 
       {/* FEATURES */}
-      <section className="relative section-padding" style={{ background: "var(--background)" }} aria-labelledby="features-heading">
-        <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
-          <div className="orb-glow" style={{ background: "var(--primary-orange)", width: "400px", height: "400px", top: "10%", left: "-100px", opacity: 0.08 }} />
-        </div>
-
+      <section
+        className="relative section-padding"
+        style={{ background: "var(--secondary-bg)" }}
+        aria-labelledby="features-heading"
+      >
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.8 }}
-          >
-            <SectionTitle
-              badge="Why Apply With Us"
-              title="Benefits of Our Recruitment Service"
-              subtitle="We provide comprehensive support throughout your job search journey."
-              headingLevel={2}
-            />
-          </motion.div>
+          <SectionTitle
+            badge="Why Join & Apply With Us"
+            title="Career & Recruitment Advantages"
+            subtitle="Structured hiring, hands-on engineering & training culture, and transparent guidance."
+            headingLevel={2}
+          />
 
-          <motion.div
-            className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-12"
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-          >
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-8">
             {[
-              { icon: Briefcase, title: "Wide Network", description: "Access to diverse job opportunities across industries." },
-              { icon: Users, title: "Expert Guidance", description: "Professional support from experienced recruiters." },
-              { icon: Check, title: "Streamlined Process", description: "Simplified application and interview coordination." },
-              { icon: Sparkles, title: "Career Counseling", description: "Personalized advice for career growth and development." },
-              { icon: ArrowRight, title: "Fast Response", description: "Quick turnaround on applications and feedback." },
-              { icon: Briefcase, title: "Confidentiality", description: "Your information is handled with strict privacy." },
-            ].map((item, index) => (
-              <motion.div
-                key={item.title}
-                className="relative card-hover group p-6 card-light-gold"
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.1 + index * 0.08, duration: 0.5 }}
-              >
-                <motion.div
-                  className="w-12 h-12 rounded-xl flex items-center justify-center mb-4"
-                  style={{ background: "rgba(255, 106, 0, 0.15)", color: "var(--primary-orange)" }}
-                  whileHover={{ scale: 1.1, rotate: 5 }}
-                  transition={{ duration: 0.3 }}
-                >
-                  <item.icon className="h-6 w-6" aria-hidden="true" />
-                </motion.div>
-                <motion.h3 className="text-lg font-bold mb-2" style={{ color: "var(--text-primary)" }}>{item.title}</motion.h3>
-                <motion.p className="text-sm leading-relaxed" style={{ color: "var(--text-secondary)", lineHeight: 1.6 }}>{item.description}</motion.p>
-              </motion.div>
+              {
+                icon: Code2,
+                title: "Live Production Projects",
+                description: "Work on modern React and Python systems with real client impact.",
+              },
+              {
+                icon: GraduationCap,
+                title: "Mentorship & Training",
+                description: "Collaborate in a teaching-driven engineering environment.",
+              },
+              {
+                icon: Users,
+                title: "Growth-Oriented BPO Teams",
+                description: "Performance incentives and clear career progression paths.",
+              },
+              {
+                icon: Check,
+                title: "Streamlined Hiring",
+                description: "Simple application, direct interviews, and fast HR feedback.",
+              },
+              {
+                icon: Sparkles,
+                title: "Career Counseling",
+                description: "Personalized guidance for freshers and experienced candidates.",
+              },
+              {
+                icon: Briefcase,
+                title: "Wide Employer Network",
+                description: "Access to diverse roles across IT, BPO, travel, and finance.",
+              },
+            ].map((item) => (
+              <div key={item.title} className="p-5 lg:p-6 card-light-gold">
+                <div className="w-11 h-11 rounded-xl flex items-center justify-center mb-3.5 icon-gold-wrapper">
+                  <item.icon className="h-5 w-5" aria-hidden="true" />
+                </div>
+                <h3 className="text-base font-bold mb-1.5 text-white">{item.title}</h3>
+                <p className="text-sm leading-relaxed text-[#b8b8b8]">{item.description}</p>
+              </div>
             ))}
-          </motion.div>
+          </div>
         </div>
       </section>
     </main>

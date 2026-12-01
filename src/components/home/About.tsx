@@ -2,30 +2,62 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
+import Image from "next/image";
 import { SectionTitle } from "@/components/ui/section-title";
 import { ButtonLink } from "@/components/ui/button";
-import { Target, Eye, Zap, Heart, Shield, Users, Globe, Plane, Hotel, Car, Wallet, Briefcase, Check } from "lucide-react";
+import {
+  Target,
+  Eye,
+  Zap,
+  Heart,
+  Shield,
+  Users,
+  Globe,
+  Plane,
+  Hotel,
+  Car,
+  Wallet,
+  Briefcase,
+  Check,
+  ArrowRight,
+} from "lucide-react";
 
 const missionVision = [
   {
     title: "Our Mission",
-    description: "To provide accessible, dependable and customer-focused services across different industries while maintaining professionalism, transparency and quality.",
+    description:
+      "To provide accessible, dependable and customer-focused services across different industries while maintaining professionalism, transparency and quality.",
     icon: Target,
-    accent: "var(--primary-orange)",
   },
   {
     title: "Our Vision",
-    description: "To become a trusted multi-service organization known for delivering valuable solutions, creating opportunities and building strong customer relationships.",
+    description:
+      "To become a trusted multi-service organization known for delivering valuable solutions, creating opportunities and building strong customer relationships.",
     icon: Eye,
-    accent: "var(--secondary-orange)",
   },
 ];
 
 const coreValues = [
-  { title: "Trust", description: "Building long-term relationships through honesty, reliability and transparency.", icon: Shield },
-  { title: "Quality", description: "Delivering professional services with a focus on quality and customer satisfaction.", icon: Zap },
-  { title: "Innovation", description: "Finding better ways to serve customers through continuous improvement.", icon: Heart },
-  { title: "Commitment", description: "Working responsibly to meet customer expectations and business goals.", icon: Users },
+  {
+    title: "Trust",
+    description: "Building long-term relationships through honesty, reliability and transparency.",
+    icon: Shield,
+  },
+  {
+    title: "Quality",
+    description: "Delivering professional services with a focus on quality and customer satisfaction.",
+    icon: Zap,
+  },
+  {
+    title: "Innovation",
+    description: "Finding better ways to serve customers through continuous improvement.",
+    icon: Heart,
+  },
+  {
+    title: "Commitment",
+    description: "Working responsibly to meet customer expectations and business goals.",
+    icon: Users,
+  },
 ];
 
 const serviceAreas = [
@@ -48,110 +80,100 @@ const whyChooseUs = [
 
 export default function About() {
   return (
-    <section className="relative section-padding" style={{ background: "var(--background)" }} aria-labelledby="about-heading">
-      {/* Background orbs */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
-        <div className="orb-glow" style={{ background: "var(--primary-orange)", width: "400px", height: "400px", top: "10%", right: "-100px", opacity: 0.15 }} />
-        <div className="orb-glow" style={{ background: "var(--secondary-orange)", width: "300px", height: "300px", bottom: "20%", left: "-50px", opacity: 0.1 }} />
-      </div>
-
+    <section
+      className="relative section-padding"
+      style={{ background: "var(--background)" }}
+      aria-labelledby="about-heading"
+    >
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* ABOUT INTRODUCTION */}
         <motion.div
-          className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center mb-20"
-          initial={{ opacity: 0, y: 30 }}
+          className="grid lg:grid-cols-2 gap-10 lg:gap-12 items-center mb-14"
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.8, ease: [0.25, 0.46, 0.45, 0.94] }}
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ duration: 0.6 }}
         >
           {/* LEFT CONTENT */}
           <div>
             <SectionTitle
               badge="About RJ GROUPS"
               title="Building Better Opportunities Through Trusted Services"
-              subtitle="RJ GROUPS is focused on providing convenient and reliable solutions across multiple service categories. Our goal is to connect people with the services and opportunities they need through a customer-focused approach."
+              subtitle="RJ GROUPS is focused on providing convenient and reliable solutions across multiple service categories through a customer-focused approach."
               alignment="left"
               headingLevel={2}
             />
 
-            <motion.p
-              className="mt-4 text-lg leading-relaxed"
-              style={{ color: "var(--text-secondary)", lineHeight: 1.7 }}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4, duration: 0.5 }}
-            >
-              From recruitment and tourism to travel booking, accommodation, vehicle services and financial services, we aim to make accessing different services easier and more convenient.
-            </motion.p>
+            <p className="mt-4 text-sm sm:text-base leading-relaxed text-[#b8b8b8]">
+              From recruitment, software development, and tourism to travel booking, accommodation,
+              vehicle services, and financial solutions, we make accessing essential services
+              seamless and dependable.
+            </p>
 
-            <motion.div
-              className="mt-8 flex flex-col sm:flex-row gap-4"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5, duration: 0.5 }}
-            >
-              <ButtonLink href="/services" variant="gold" size="lg" rightIcon={<Zap className="h-5 w-5" aria-hidden="true" />}>
+            <div className="mt-6 flex flex-col sm:flex-row gap-3">
+              <ButtonLink
+                href="/services"
+                variant="gold"
+                size="md"
+                rightIcon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
+              >
                 Explore Our Services
               </ButtonLink>
-              <ButtonLink href="/contact" variant="outline" size="lg">
+              <ButtonLink href="/contact" variant="outline" size="md">
                 Contact Us
               </ButtonLink>
-            </motion.div>
+            </div>
           </div>
 
-          {/* RIGHT CONTENT - Visual Card */}
+          {/* RIGHT CONTENT - Executive Identity Card */}
           <div className="relative">
-            <motion.div
-              className="relative p-8 lg:p-12 rounded-3xl glass-strong"
-              style={{
-                background: "linear-gradient(135deg, rgba(255, 106, 0, 0.1), var(--card-bg))",
-                border: "1px solid var(--border)",
-              }}
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.2, duration: 0.6 }}
-            >
-              <motion.div
-                className="w-20 h-20 rounded-2xl flex items-center justify-center text-3xl font-extrabold mb-8 shadow-xl"
-                style={{
-                  background: "linear-gradient(135deg, var(--primary-orange), var(--secondary-orange))",
-                  color: "#fff",
-                  boxShadow: "0 20px 40px -15px rgba(255, 106, 0, 0.4)",
-                }}
-                whileHover={{ scale: 1.05, rotate: 3 }}
-                transition={{ duration: 0.3 }}
-              >
-                RJ
-              </motion.div>
+            <div className="relative p-6 sm:p-8 rounded-2xl card-gold-gradient">
+              <div className="flex items-center gap-4 mb-5">
+                <div className="w-14 h-14 rounded-xl bg-[#0b0b0b] border border-[#d4af37]/40 p-2 flex items-center justify-center shrink-0">
+                  <Image
+                    src="/images/Logo.png"
+                    alt="RJ GROUPS Logo"
+                    width={44}
+                    height={44}
+                    className="w-full h-full object-contain"
+                  />
+                </div>
+                <div>
+                  <h3 className="text-xl font-bold text-white">RJ GROUPS</h3>
+                  <p className="text-xs font-medium tracking-wider text-[#d4af37] uppercase">
+                    Consultancy &amp; Travel Agency Pvt. Ltd.
+                  </p>
+                </div>
+              </div>
 
-              <motion.h3 className="text-3xl font-bold mb-4" style={{ color: "var(--text-primary)" }} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
-                RJ GROUPS
-              </motion.h3>
+              <p className="text-sm sm:text-base leading-relaxed text-[#b8b8b8] mb-6">
+                Your Trusted Partner for Every Opportunity. We believe in providing accessible
+                services, creating career and business opportunities, and building lasting client
+                relationships.
+              </p>
 
-              <motion.p className="leading-relaxed mb-8" style={{ color: "var(--text-secondary)", lineHeight: 1.7 }} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}>
-                Your Trusted Partner for Every Opportunity. We believe in providing accessible services, creating opportunities and building lasting customer relationships.
-              </motion.p>
-
-              <motion.div className="pt-6 border-t" style={{ borderColor: "var(--border)" }} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }}>
-                <p className="text-sm uppercase tracking-wider mb-2" style={{ color: "var(--text-muted)" }}>Our Commitment</p>
-                <h4 className="text-xl font-bold" style={{ color: "var(--text-primary)" }}>Trust. Quality. Commitment.</h4>
-              </motion.div>
-            </motion.div>
-
-            {/* Decorative orbs */}
-            <motion.div className="absolute -top-5 -right-5 w-24 h-24 rounded-full -z-10 blur-2xl" style={{ background: "var(--primary-orange)", opacity: 0.3 }} initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 0.6, duration: 0.5 }} aria-hidden="true" />
-            <motion.div className="absolute -bottom-5 -left-5 w-24 h-24 rounded-full -z-10 blur-2xl" style={{ background: "var(--secondary-orange)", opacity: 0.3 }} initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 0.8, duration: 0.5 }} aria-hidden="true" />
+              <div className="pt-4 border-t border-[#d4af37]/20 flex items-center justify-between">
+                <div>
+                  <p className="text-xs uppercase tracking-wider text-[#888888]">Our Commitment</p>
+                  <p className="text-base font-bold text-[#f3d56f] mt-0.5">
+                    Trust. Quality. Commitment.
+                  </p>
+                </div>
+                <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#d4af37]/15 border border-[#d4af37]/30 text-[#f3d56f]">
+                  9+ Services
+                </span>
+              </div>
+            </div>
           </div>
         </motion.div>
 
         {/* MISSION AND VISION */}
         <motion.div
-          className="mb-20 p-8 lg:p-12 rounded-3xl glass"
-          style={{ background: "rgba(23, 23, 23, 0.6)", border: "1px solid var(--border)" }}
-          initial={{ opacity: 0, y: 30 }}
+          className="mb-14 p-6 sm:p-8 lg:p-10 rounded-2xl bg-[#101010] border border-[#d4af37]/20"
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.8 }}
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ duration: 0.6 }}
         >
           <SectionTitle
             badge="Our Purpose"
@@ -160,52 +182,28 @@ export default function About() {
             headingLevel={2}
           />
 
-          <div className="grid md:grid-cols-2 gap-8 mt-12">
-            {missionVision.map((item, index) => (
-              <motion.div
-                key={item.title}
-                className="relative p-8 rounded-2xl glass-strong h-full card-light-gold"
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.1 + index * 0.1, duration: 0.5 }}
-              >
-                <motion.div
-                  className="w-14 h-14 rounded-xl flex items-center justify-center mb-6"
-                  style={{ background: `linear-gradient(135deg, ${item.accent}, ${item.accent}CC)`, color: "#fff" }}
-                  whileHover={{ scale: 1.1, rotate: 5 }}
-                  transition={{ duration: 0.3 }}
-                >
-                  <item.icon className="h-7 w-7" aria-hidden="true" />
-                </motion.div>
-
-                <motion.h3 className="text-2xl font-bold mb-4" style={{ color: "var(--text-primary)" }}>
-                  {item.title}
-                </motion.h3>
-
-                <motion.p className="leading-relaxed" style={{ color: "var(--text-secondary)", lineHeight: 1.7 }}>
+          <div className="grid md:grid-cols-2 gap-6 mt-8">
+            {missionVision.map((item) => (
+              <div key={item.title} className="p-6 rounded-2xl card-light-gold h-full">
+                <div className="w-11 h-11 rounded-xl flex items-center justify-center mb-4 icon-gold-wrapper">
+                  <item.icon className="h-5 w-5" aria-hidden="true" />
+                </div>
+                <h3 className="text-xl font-bold mb-2 text-white">{item.title}</h3>
+                <p className="text-sm sm:text-base leading-relaxed text-[#b8b8b8]">
                   {item.description}
-                </motion.p>
-
-                <motion.div
-                  className="absolute top-4 right-4 w-24 h-24 rounded-full blur-2xl opacity-20"
-                  style={{ background: item.accent }}
-                  animate={{ scale: [1, 1.1, 1] }}
-                  transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay: index }}
-                  aria-hidden="true"
-                />
-              </motion.div>
+                </p>
+              </div>
             ))}
           </div>
         </motion.div>
 
         {/* CORE VALUES */}
         <motion.div
-          className="mb-20"
-          initial={{ opacity: 0, y: 30 }}
+          className="mb-14"
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.8 }}
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ duration: 0.6 }}
         >
           <SectionTitle
             badge="What Makes Us Different"
@@ -214,181 +212,114 @@ export default function About() {
             headingLevel={2}
           />
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-12">
-            {coreValues.map((value, index) => (
-              <motion.div
-                key={value.title}
-                className="relative p-7 rounded-2xl glass-strong h-full group card-light-gold"
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.1 + index * 0.08, duration: 0.5 }}
-              >
-                <motion.div
-                  className="text-4xl mb-5"
-                  style={{ color: "var(--primary-orange)" }}
-                  whileHover={{ scale: 1.15, rotate: 5 }}
-                  transition={{ duration: 0.3 }}
-                >
-                  <value.icon className="h-10 w-10" aria-hidden="true" />
-                </motion.div>
-
-                <motion.h3 className="text-xl font-bold mb-3" style={{ color: "var(--text-primary)" }}>
-                  {value.title}
-                </motion.h3>
-
-                <motion.p className="text-sm leading-relaxed" style={{ color: "var(--text-secondary)", lineHeight: 1.6 }}>
-                  {value.description}
-                </motion.p>
-
-                <motion.div
-                  className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100"
-                  style={{ background: "linear-gradient(135deg, rgba(255, 106, 0, 0.1), transparent)" }}
-                  transition={{ duration: 0.3 }}
-                  aria-hidden="true"
-                />
-              </motion.div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-8">
+            {coreValues.map((value) => (
+              <div key={value.title} className="p-5 lg:p-6 rounded-2xl card-light-gold h-full">
+                <div className="w-11 h-11 rounded-xl flex items-center justify-center mb-4 icon-gold-wrapper">
+                  <value.icon className="h-5 w-5" aria-hidden="true" />
+                </div>
+                <h3 className="text-lg font-bold mb-2 text-white">{value.title}</h3>
+                <p className="text-sm leading-relaxed text-[#b8b8b8]">{value.description}</p>
+              </div>
             ))}
           </div>
         </motion.div>
 
-        {/* SERVICE AREAS */}
+        {/* SERVICE AREAS & WHY CHOOSE US */}
         <motion.div
-          className="mb-20"
-          initial={{ opacity: 0, y: 30 }}
+          className="grid lg:grid-cols-2 gap-10 mb-14 items-start"
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.8 }}
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ duration: 0.6 }}
         >
-          <SectionTitle
-            badge="What We Do"
-            title="Our Service Areas"
-            subtitle="We aim to provide multiple services under one platform to make your experience easier and more convenient."
-            headingLevel={2}
-          />
-
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-12">
-            {serviceAreas.map((service, index) => (
-              <motion.div
-                key={service.name}
-                className="relative flex items-center gap-4 p-5 rounded-xl glass-strong group transition-all duration-300 card-light-gold"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.1 + index * 0.05, duration: 0.4 }}
-                whileHover={{ y: -4, x: 4 }}
-              >
-                <motion.div
-                  className="w-10 h-10 flex-shrink-0 rounded-lg flex items-center justify-center"
-                  style={{ background: "rgba(255, 106, 0, 0.15)", color: "var(--primary-orange)" }}
-                  whileHover={{ scale: 1.1, rotate: 5 }}
-                  transition={{ duration: 0.3 }}
-                >
-                  <service.icon className="h-5 w-5" aria-hidden="true" />
-                </motion.div>
-
+          <div>
+            <SectionTitle
+              badge="What We Do"
+              title="Our Service Areas"
+              subtitle="Multiple services under one roof to make your experience simpler and faster."
+              alignment="left"
+              headingLevel={2}
+            />
+            <div className="grid sm:grid-cols-2 gap-3.5 mt-6">
+              {serviceAreas.map((service) => (
                 <Link
+                  key={service.name}
                   href={service.href}
-                  className="font-semibold transition-colors group-hover:opacity-80"
-                  style={{ color: "var(--text-primary)" }}
+                  className="flex items-center justify-between gap-3 p-4 rounded-xl card-light-gold group"
                 >
-                  {service.name}
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="w-9 h-9 shrink-0 rounded-lg flex items-center justify-center icon-gold-wrapper">
+                      <service.icon className="h-4 w-4" aria-hidden="true" />
+                    </div>
+                    <span className="text-sm font-semibold text-white truncate">
+                      {service.name}
+                    </span>
+                  </div>
+                  <ArrowRight
+                    className="h-4 w-4 text-[#d4af37] opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all shrink-0"
+                    aria-hidden="true"
+                  />
                 </Link>
-
-                <motion.div
-                  className="absolute right-4 w-8 h-8 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100"
-                  style={{ background: "rgba(255, 106, 0, 0.2)", border: "1px solid rgba(255, 106, 0, 0.3)" }}
-                  whileHover={{ scale: [1, 1.1, 1] }}
-                  transition={{ duration: 0.3 }}
-                >
-                  <Check className="h-4 w-4" style={{ color: "var(--primary-orange)" }} aria-hidden="true" />
-                </motion.div>
-              </motion.div>
-            ))}
-          </div>
-        </motion.div>
-
-        {/* WHY CHOOSE US */}
-        <motion.div
-          className="mb-20"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.8 }}
-        >
-          <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-            <div>
-              <SectionTitle
-                badge="Why RJ GROUPS"
-                title="Why Choose RJ GROUPS?"
-                subtitle="We aim to make accessing multiple services simple and convenient. Our customer-focused approach emphasizes reliability, clear communication and continuous improvement."
-                alignment="left"
-                headingLevel={2}
-              />
+              ))}
             </div>
+          </div>
 
-            <div className="space-y-4">
-              {whyChooseUs.map((item, index) => (
-                <motion.div
+          <div>
+            <SectionTitle
+              badge="Why RJ GROUPS"
+              title="Why Choose RJ GROUPS?"
+              subtitle="Our customer-focused approach emphasizes reliability, clear communication, and continuous improvement."
+              alignment="left"
+              headingLevel={2}
+            />
+            <div className="space-y-3 mt-6">
+              {whyChooseUs.map((item) => (
+                <div
                   key={item}
-                  className="flex items-center gap-4 p-4 rounded-xl glass-strong group card-light-gold"
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: 0.1 + index * 0.05, duration: 0.4 }}
-                  whileHover={{ x: 8 }}
+                  className="flex items-center gap-3.5 px-4 py-3 rounded-xl card-light-gold"
                 >
-                  <motion.div
-                    className="w-8 h-8 flex-shrink-0 rounded-full flex items-center justify-center"
-                    style={{ background: "rgba(255, 106, 0, 0.15)", color: "var(--primary-orange)" }}
-                    whileHover={{ scale: 1.1, rotate: 180 }}
-                    transition={{ duration: 0.3 }}
-                  >
-                    <Check className="h-4.5 w-4.5" aria-hidden="true" />
-                  </motion.div>
-
-                  <motion.p className="font-medium" style={{ color: "var(--text-primary)" }}>
-                    {item}
-                  </motion.p>
-                </motion.div>
+                  <div className="w-7 h-7 shrink-0 rounded-full flex items-center justify-center bg-[#d4af37]/15 text-[#d4af37]">
+                    <Check className="h-4 w-4" aria-hidden="true" />
+                  </div>
+                  <p className="text-sm font-medium text-white">{item}</p>
+                </div>
               ))}
             </div>
           </div>
         </motion.div>
 
-        {/* FINAL CTA */}
+        {/* FINAL CTA - Balanced Size & Padding */}
         <motion.div
-          className="relative rounded-3xl p-8 lg:p-16 text-center overflow-hidden"
+          className="relative rounded-2xl p-6 sm:p-8 lg:p-10 text-center overflow-hidden border border-[#d4af37]/30"
           style={{
-            background: "linear-gradient(135deg, rgba(255, 106, 0, 0.15), rgba(255, 140, 50, 0.1))",
-            border: "1px solid rgba(255, 106, 0, 0.2)",
+            background:
+              "linear-gradient(135deg, rgba(212, 175, 55, 0.14) 0%, rgba(20, 20, 20, 0.96) 60%, rgba(212, 175, 55, 0.08) 100%)",
           }}
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.8 }}
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ duration: 0.6 }}
         >
-          <motion.div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
-            <div className="orb-glow" style={{ background: "var(--primary-orange)", width: "300px", height: "300px", top: "-100px", right: "-100px", opacity: 0.3 }} />
-            <div className="orb-glow" style={{ background: "var(--secondary-orange)", width: "200px", height: "200px", bottom: "-50px", left: "-50px", opacity: 0.2 }} />
-          </motion.div>
-
-          <motion.h2 className="relative text-3xl sm:text-4xl lg:text-5xl font-bold mb-5" style={{ color: "var(--text-primary)" }} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
+          <h2 className="text-2xl sm:text-3xl font-display font-bold mb-3 text-white">
             Let Us Help You Find the Right Solution
-          </motion.h2>
-
-          <motion.p className="relative text-lg max-w-2xl mx-auto mb-8" style={{ color: "var(--text-secondary)", lineHeight: 1.7 }} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
+          </h2>
+          <p className="text-sm sm:text-base max-w-xl mx-auto mb-6 text-[#b8b8b8] leading-relaxed">
             Explore our services or contact our team to learn more about how RJ GROUPS can assist you.
-          </motion.p>
-
-          <motion.div className="relative flex flex-col sm:flex-row gap-4 justify-center" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
-            <ButtonLink href="/contact" variant="gold" size="lg" rightIcon={<Zap className="h-5 w-5" aria-hidden="true" />}>
+          </p>
+          <div className="flex flex-col sm:flex-row gap-3 justify-center">
+            <ButtonLink
+              href="/contact"
+              variant="gold"
+              size="md"
+              rightIcon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
+            >
               Get In Touch
             </ButtonLink>
-            <ButtonLink href="/services" variant="outline" size="lg">
+            <ButtonLink href="/services" variant="outline" size="md">
               Explore Services
             </ButtonLink>
-          </motion.div>
+          </div>
         </motion.div>
       </div>
     </section>

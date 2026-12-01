@@ -16,7 +16,15 @@ interface SectionTitleProps {
   headingLevel?: 2 | 3 | 4 | 5 | 6;
 }
 
-function HeadingTag({ level, children, className }: { level: 2 | 3 | 4 | 5 | 6; children: ReactNode; className?: string }) {
+function HeadingTag({
+  level,
+  children,
+  className,
+}: {
+  level: 2 | 3 | 4 | 5 | 6;
+  children: ReactNode;
+  className?: string;
+}) {
   const tags = { 2: "h2", 3: "h3", 4: "h4", 5: "h5", 6: "h6" } as const;
   const Tag = tags[level];
   return <Tag className={className}>{children}</Tag>;
@@ -42,84 +50,56 @@ export function SectionTitle({
 
   return (
     <motion.div
-      className={`flex flex-col gap-4 ${alignClasses[alignment]} ${className}`}
-      initial={{ opacity: 0, y: 30 }}
+      className={`flex flex-col gap-3 ${alignClasses[alignment]} ${className}`}
+      initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-100px" }}
-      transition={{ duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] }}
+      viewport={{ once: true, margin: "-60px" }}
+      transition={{ duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] }}
     >
       {badge && (
-        <motion.span
-          className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-medium border"
+        <span
+          className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-semibold uppercase tracking-wider border"
           style={{
-            borderColor: "rgba(212, 175, 55, 0.3)",
+            borderColor: "rgba(212, 175, 55, 0.32)",
             background: "rgba(212, 175, 55, 0.1)",
-            color: "var(--gold)",
+            color: "var(--gold-light)",
           }}
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 0.1, duration: 0.4 }}
         >
-          <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-yellow-500 opacity-75" />
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-yellow-500" />
+          <span className="relative flex h-1.5 w-1.5">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#d4af37] opacity-75" />
+            <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[#d4af37]" />
           </span>
           {badge}
-        </motion.span>
+        </span>
       )}
-      <motion.div
-        className="relative flex flex-col gap-2"
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.2, duration: 0.5 }}
-      >
+
+      <div className={`flex flex-col gap-2.5 ${alignClasses[alignment]}`}>
         <HeadingTag
           level={headingLevel}
-          className={`font-display font-bold tracking-tight ${titleClassName}`}
+          className={`text-2xl sm:text-3xl lg:text-4xl font-display font-bold tracking-tight leading-tight text-white ${titleClassName}`}
         >
-          {title.split(" ").map((word, i) => (
-            <motion.span
-              key={i}
-              className="relative inline-block"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 + i * 0.05, duration: 0.4 }}
-            >
-              {word}
-              {i < title.split(" ").length - 1 && " "}
-            </motion.span>
-          ))}
+          {title}
         </HeadingTag>
+
         {showUnderline && (
-          <motion.div
-            className="w-24 h-1.5"
-            style={{ background: "linear-gradient(90deg, var(--gold), var(--gold-light))", borderRadius: "2px" }}
-            initial={{ scaleX: 0 }}
-            animate={{ scaleX: 1 }}
-            transition={{ delay: 0.5, duration: 0.5, ease: "easeOut" }}
+          <div
+            className="w-16 h-1 rounded-full"
+            style={{ background: "linear-gradient(90deg, var(--gold), var(--gold-light))" }}
+            aria-hidden="true"
           />
         )}
-      </motion.div>
+      </div>
+
       {subtitle && (
-        <motion.p
-          className={`text-lg max-w-2xl ${subtitleClassName}`}
+        <p
+          className={`text-sm sm:text-base max-w-2xl leading-relaxed ${subtitleClassName}`}
           style={{ color: "var(--text-secondary)" }}
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4, duration: 0.5 }}
         >
           {subtitle}
-        </motion.p>
+        </p>
       )}
-      {children && (
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.5, duration: 0.5 }}
-        >
-          {children}
-        </motion.div>
-      )}
+
+      {children && <div className="mt-1">{children}</div>}
     </motion.div>
   );
 }

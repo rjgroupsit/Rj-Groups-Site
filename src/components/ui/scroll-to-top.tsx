@@ -1,34 +1,43 @@
 "use client";
 
-import { useEffect } from "react";
-import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { ChevronUp } from "lucide-react";
 
 export function ScrollToTop() {
+  const [visible, setVisible] = useState(false);
+
   useEffect(() => {
     const handleScroll = () => {
-      // ScrollToTop visibility is handled by the component's animation
+      setVisible(window.scrollY > 320);
     };
     window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   return (
-    <motion.button
-      className="fixed bottom-8 right-8 z-50 p-3 rounded-full focus-visible"
-      style={{
-        background: "linear-gradient(135deg, var(--primary-orange), var(--secondary-orange))",
-        boxShadow: "0 10px 30px -10px rgba(255, 106, 0, 0.5)",
-        border: "none",
-        color: "#fff",
-      }}
-      whileHover={{ scale: 1.1, y: -2 }}
-      whileTap={{ scale: 0.9 }}
-      animate={{ rotate: [0, 0, 360] }}
-      transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-      aria-label="Scroll to top"
-    >
-      <ChevronUp className="h-6 w-6" aria-hidden="true" />
-    </motion.button>
+    <AnimatePresence>
+      {visible && (
+        <motion.button
+          type="button"
+          onClick={scrollToTop}
+          initial={{ opacity: 0, y: 12, scale: 0.9 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: 12, scale: 0.9 }}
+          transition={{ duration: 0.2 }}
+          className="fixed bottom-24 right-7 z-40 w-11 h-11 rounded-full flex items-center justify-center cursor-pointer border border-[#d4af37]/40 bg-[#141414]/90 text-[#d4af37] shadow-lg backdrop-blur-md hover:bg-[#d4af37] hover:text-[#080808] transition-colors"
+          whileHover={{ y: -2 }}
+          whileTap={{ scale: 0.92 }}
+          aria-label="Scroll to top"
+        >
+          <ChevronUp className="h-5 w-5" aria-hidden="true" />
+        </motion.button>
+      )}
+    </AnimatePresence>
   );
 }

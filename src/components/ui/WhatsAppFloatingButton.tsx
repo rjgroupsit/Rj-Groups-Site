@@ -2,21 +2,23 @@
 
 import { motion } from "framer-motion";
 
-const whatsappIcon = (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    viewBox="0 0 24 24"
-    fill="#ffffff"
-    width="26"
-    height="26"
-    aria-hidden="true"
-  >
-    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.454.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.194 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.671m-5.421 7.403c-.818 0-1.617-.095-2.41-.272-.818-.199-1.582-.627-2.23-1.275-.644-.644-1.072-1.408-1.275-2.23-.199-.818-.272-1.617-.272-2.41s.095-1.617.272-2.41c.199-.818.627-1.582 1.275-2.23.644-.644 1.408-1.072 2.23-1.275.818-.199 1.618-.272 2.41-.272s1.617.095 2.41.272c.818.199 1.582.627 2.23 1.275.644.644 1.072 1.408 1.275 2.23.199.818.272 1.618.272 2.41s-.095 1.617-.272 2.41c-.199.818-.627 1.582-1.275 2.23-.644.644-1.408 1.072-2.23 1.275-.818.199-1.618.272-2.41.272zm0-2.052c1.114 0 2.087-.488 2.784-1.37.709-.894.993-2.02.886-2.739-.12-.772-.657-1.704-1.794-2.589-.894-.709-2.02-.993-2.739-.886-.709.106-1.703.632-2.582 1.768-.878 1.136-.878 2.478-.878 3.355s.02 2.243.88 3.355c1.135 1.135 2.477 1.713 3.355 1.794zm-4.944-10.404c-3.286 0-5.95 2.664-5.95 5.95 0 1.557.609 2.993 1.625 4.012-.002.035-.005.07-.006.105l-2.167 8.238c-.083.317.21.573.47.442l2.604-1.302c.21-.106.421-.16.633-.164.83-.01 1.634.282 2.253.81.619.528 1.072 1.291 1.278 2.121.206.83.094 1.688-.254 2.34-.349.652-.955 1.055-1.63 1.155-.676.1-1.364.1-2.05.1-2.51 0-4.803-1.132-6.408-3.086C.91 16.692.5 13.527.5 10.24c0-3.286 2.664-5.95 5.95-5.95s5.95 2.664 5.95 5.95c0 2.03-.807 3.884-2.132 5.24-.232.238-.46.482-.692.72-.234.239-.476.482-.72.72-1.357 1.357-3.21 2.132-5.24 2.132z" />
-  </svg>
-);
+export function WhatsAppIcon({ className = "w-7 h-7" }: { className?: string }) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 32 32"
+      fill="currentColor"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M16.004 2.667C8.652 2.667 2.671 8.647 2.671 16c0 2.351.615 4.648 1.784 6.671L2.56 29.591l7.093-1.859A13.275 13.275 0 0 0 16.004 29.333c7.352 0 13.333-5.98 13.333-13.333S23.356 2.667 16.004 2.667Zm0 24.427c-2.008 0-3.973-.539-5.689-1.559l-.408-.243-4.209 1.104 1.124-4.104-.265-.421A11.022 11.022 0 0 1 4.91 16c0-6.117 4.977-11.093 11.094-11.093 6.116 0 11.093 4.976 11.093 11.093 0 6.117-4.977 11.094-11.093 11.094Zm6.085-8.308c-.333-.167-1.973-.973-2.279-1.084-.306-.111-.528-.167-.751.167-.222.333-.861 1.084-1.056 1.306-.195.222-.389.25-.722.083-.333-.167-1.408-.519-2.681-1.654-.991-.884-1.66-1.976-1.855-2.309-.194-.333-.021-.513.146-.679.15-.15.333-.389.5-.584.167-.194.222-.333.333-.556.111-.222.056-.417-.028-.584-.083-.167-.75-1.806-1.028-2.474-.271-.651-.546-.563-.751-.573-.194-.01-.417-.012-.639-.012-.223 0-.584.083-.89.417-.306.333-1.167 1.14-1.167 2.78 0 1.639 1.195 3.224 1.362 3.446.167.222 2.352 3.591 5.698 5.035.796.344 1.417.549 1.901.703.799.254 1.526.218 2.101.132.641-.096 1.973-.806 2.251-1.585.278-.779.278-1.446.194-1.585-.083-.139-.306-.222-.639-.389Z" />
+    </svg>
+  );
+}
 
 export default function WhatsAppFloatingButton() {
-  const whatsappUrl = "https://wa.me/919443679373?text=Hello%20RJ%20GROUPS%2C%20I%20would%20like%20to%20know%20more%20about%20your%20services.";
+  const whatsappUrl =
+    "https://wa.me/919443679373?text=Hello%20RJ%20GROUPS%2C%20I%20would%20like%20to%20know%20more%20about%20your%20services.";
 
   return (
     <a
@@ -24,30 +26,23 @@ export default function WhatsAppFloatingButton() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with us on WhatsApp"
-      className="fixed bottom-8 right-8 z-[55] lg:bottom-12 lg:right-12"
+      className="fixed bottom-6 right-6 z-50 group flex items-center gap-3"
     >
+      <span className="hidden sm:inline-flex items-center px-3 py-1.5 rounded-lg text-xs font-medium bg-[#141414] text-white border border-[#d4af37]/30 shadow-lg opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 pointer-events-none whitespace-nowrap">
+        Chat on WhatsApp
+      </span>
+
       <motion.div
-        className="w-14 h-14 rounded-full flex items-center justify-center mobile-whatsapp-size"
+        className="w-13 h-13 sm:w-14 sm:h-14 rounded-full flex items-center justify-center text-white"
         style={{
           background: "#25D366",
-          boxShadow: "0 8px 30px -8px rgba(37, 211, 102, 0.5), 0 0 0 3px rgba(255, 255, 255, 0.9)",
+          boxShadow: "0 10px 28px -6px rgba(37, 211, 102, 0.6), 0 0 0 2px rgba(255, 255, 255, 0.85)",
         }}
-        animate={{ scale: [1, 1.02, 1] }}
-        transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-        whileHover={{ scale: 1.1 }}
-        whileTap={{ scale: 0.95 }}
+        whileHover={{ scale: 1.08 }}
+        whileTap={{ scale: 0.94 }}
       >
-        {whatsappIcon}
+        <WhatsAppIcon className="w-7 h-7 text-white" />
       </motion.div>
-      <motion.span
-        className="absolute -bottom-12 left-1/2 -translate-x-1/2 whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium text-[#171717] mobile-tooltip-hidden"
-        style={{ background: "#ffffff", border: "1px solid rgba(212, 175, 55, 0.3)", backdropFilter: "blur(4px)" }}
-        initial={{ opacity: 0, y: 4 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.3 }}
-      >
-        Chat with us on WhatsApp
-      </motion.span>
     </a>
   );
 }

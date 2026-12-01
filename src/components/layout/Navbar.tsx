@@ -4,9 +4,25 @@ import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronDown, Menu, X, Users, Globe, Ticket, Bus, Landmark, Home, Info, MapPin, Briefcase, Hotel, DollarSign, Send, Code2 } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { ThemeToggle } from "@/components/ui/theme-toggle";
+import {
+  ChevronDown,
+  Menu,
+  X,
+  Users,
+  Globe,
+  Ticket,
+  Bus,
+  Landmark,
+  Home,
+  Info,
+  MapPin,
+  Briefcase,
+  Hotel,
+  DollarSign,
+  Send,
+  Code2,
+  ArrowRight,
+} from "lucide-react";
 import Logo from "@/components/ui/Logo";
 
 const mainLinks = [
@@ -19,7 +35,7 @@ const mainLinks = [
 
 const serviceLinks = [
   { name: "All Services", href: "/services", icon: Briefcase },
-  { name: "Recruitment", href: "/recruitment", icon: Users },
+  { name: "Recruitment & Careers", href: "/recruitment", icon: Users },
   { name: "Tourism", href: "/tourism", icon: Globe },
   { name: "Travel Booking", href: "/travel-booking", icon: Ticket },
   { name: "Accommodation", href: "/accommodation", icon: Hotel },
@@ -51,9 +67,7 @@ export default function Navbar() {
   }, []);
 
   const isActive = (href: string) => {
-    if (href === "/") {
-      return pathname === "/";
-    }
+    if (href === "/") return pathname === "/";
     return pathname === href || pathname.startsWith(`${href}/`);
   };
 
@@ -63,76 +77,29 @@ export default function Navbar() {
     setDesktopServicesOpen(false);
   };
 
-  const closeDropdowns = () => {
-    setServicesOpen(false);
-    setDesktopServicesOpen(false);
-  };
-
   const handleDesktopServicesClick = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
     e.stopPropagation();
-    setDesktopServicesOpen(!desktopServicesOpen);
-    if (!desktopServicesOpen) {
-      servicesButtonRef.current?.focus();
-    }
+    setDesktopServicesOpen((prev) => !prev);
   };
 
   const handleMobileServicesClick = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
     e.stopPropagation();
-    setServicesOpen(!servicesOpen);
-  };
-
-  const handleServiceLinkClick = () => {
-    closeDropdowns();
-    closeMenu();
-  };
-
-  const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === "Escape") {
-      if (desktopServicesOpen) {
-        e.preventDefault();
-        setDesktopServicesOpen(false);
-        servicesButtonRef.current?.focus();
-      } else if (servicesOpen) {
-        e.preventDefault();
-        setServicesOpen(false);
-        mobileServicesButtonRef.current?.focus();
-      } else {
-        closeMenu();
-      }
-    }
+    setServicesOpen((prev) => !prev);
   };
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
-      if (desktopServicesOpen && servicesButtonRef.current && dropdownRef.current) {
-        if (!servicesButtonRef.current.contains(e.target as Node) && !dropdownRef.current.contains(e.target as Node)) {
-          setDesktopServicesOpen(false);
-        }
+      if (desktopServicesOpen && dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setDesktopServicesOpen(false);
       }
     };
-
     if (desktopServicesOpen) {
       document.addEventListener("mousedown", handleClickOutside);
     }
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, [desktopServicesOpen]);
-
-  useEffect(() => {
-    const handleMobileClickOutside = (e: MouseEvent) => {
-      if (servicesOpen && mobileServicesButtonRef.current && mobileDropdownRef.current) {
-        if (!mobileServicesButtonRef.current.contains(e.target as Node) && !mobileDropdownRef.current.contains(e.target as Node)) {
-          setServicesOpen(false);
-        }
-      }
-    };
-
-    if (servicesOpen) {
-      document.addEventListener("mousedown", handleMobileClickOutside);
-    }
-    return () => document.removeEventListener("mousedown", handleMobileClickOutside);
-  }, [servicesOpen]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -150,10 +117,11 @@ export default function Navbar() {
         }
       }
     };
-
     document.addEventListener("keydown", handleKeyDown);
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, [desktopServicesOpen, servicesOpen, menuOpen]);
+
+  const servicesActive = serviceLinks.some((l) => l.href !== "/recruitment" && isActive(l.href));
 
   return (
     <>
@@ -163,143 +131,114 @@ export default function Navbar() {
         aria-label="Main navigation"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-20 lg:h-20">
-            {/* LOGO */}
+          <div className="flex items-center justify-between gap-4 h-20">
+            {/* LEFT: LOGO + COMPANY NAME */}
             <Link
               href="/"
               onClick={closeMenu}
-              className="flex items-center gap-3 z-10"
+              className="flex items-center shrink-0 z-10 focus:outline-none"
               aria-label="RJ GROUPS - Home"
             >
               <Logo variant="navbar" />
             </Link>
 
-            {/* DESKTOP NAVIGATION */}
-            <div className="hidden lg:flex lg:items-center lg:gap-1">
-              {mainLinks.map((link, index) => (
-                <motion.div
-                  key={link.href}
-                  initial={{ opacity: 0, y: -10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.1 + index * 0.05 }}
-                >
-                  {link.isDropdown ? (
-                    <div className="relative" ref={dropdownRef}>
-                      <button
-                        ref={servicesButtonRef}
-                        type="button"
-                        onClick={handleDesktopServicesClick}
-                        aria-haspopup="true"
-                        aria-expanded={desktopServicesOpen}
-                        aria-controls="services-dropdown"
-                        aria-label="Services menu"
-                        className={"dropdown-trigger"}
-                        style={{
-                          background: desktopServicesOpen || serviceLinks.some((l) => isActive(l.href)) ? "rgba(212, 175, 55, 0.1)" : "transparent",
-                        }}
-                      >
-                        <span className="flex items-center gap-1.5">
-                          <link.icon className="h-4 w-4" aria-hidden="true" />
-                          {link.name}
-                        </span>
-                        <ChevronDown
-                          className={`h-4 w-4 transition-transform duration-200 ${desktopServicesOpen ? "rotate-180" : ""}`}
-                          aria-hidden="true"
-                        />
-                      </button>
-
-                      <AnimatePresence>
-                        {desktopServicesOpen && (
-                          <motion.div
-                            id="services-dropdown"
-                            className="dropdown-menu"
-                            initial={{ opacity: 0, y: -8 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: -8 }}
-                            transition={{ duration: 0.2 }}
-                          >
-                            <div className="glass-strong rounded-2xl p-2 shadow-2xl" style={{ border: "1px solid rgba(212, 175, 55, 0.3)" }}>
-                              {serviceLinks.map((sl, i) => (
-                                <motion.div
-                                  key={sl.href}
-                                  initial={{ opacity: 0, x: -10 }}
-                                  animate={{ opacity: 1, x: 0 }}
-                                  transition={{ delay: 0.05 * i, duration: 0.2 }}
-                                >
-                                  <Link
-                                    href={sl.href}
-                                    onClick={handleServiceLinkClick}
-                                    className={`dropdown-item ${isActive(sl.href) ? "active" : ""}`}
-                                    style={{
-                                      background: isActive(sl.href) ? "rgba(212, 175, 55, 0.1)" : "transparent",
-                                    }}
-                                  >
-                                    <span className="h-5 w-5 flex items-center justify-center" style={{ color: isActive(sl.href) ? "var(--gold)" : "var(--text-muted)" }}>
-                                      <sl.icon className="h-5 w-5" aria-hidden="true" />
-                                    </span>
-                                    {sl.name}
-                                  </Link>
-                                </motion.div>
-                              ))}
-                            </div>
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
-                    </div>
-                  ) : (
-                    <Link
-                      href={link.href}
-                      className={`navbar-link ${isActive(link.href) ? "active" : ""}`}
-                      style={{
-                        background: isActive(link.href) ? "rgba(212, 175, 55, 0.1)" : "transparent",
-                      }}
+            {/* CENTER: DESKTOP NAVIGATION */}
+            <div className="hidden lg:flex items-center justify-center gap-1 xl:gap-2">
+              {mainLinks.map((link) =>
+                link.isDropdown ? (
+                  <div key={link.href} className="relative" ref={dropdownRef}>
+                    <button
+                      ref={servicesButtonRef}
+                      type="button"
+                      onClick={handleDesktopServicesClick}
+                      aria-haspopup="true"
+                      aria-expanded={desktopServicesOpen}
+                      aria-controls="services-dropdown"
+                      aria-label="Services menu"
+                      className={`dropdown-trigger cursor-pointer ${
+                        desktopServicesOpen || servicesActive ? "text-[#f3d56f] bg-[#d4af37]/12" : ""
+                      }`}
                     >
-                      <span className="flex items-center gap-1.5">
-                        <link.icon className="h-4 w-4" aria-hidden="true" />
-                        {link.name}
-                      </span>
-                    </Link>
-                  )}
-                </motion.div>
-              ))}
+                      <link.icon className="h-4 w-4 text-[#d4af37]" aria-hidden="true" />
+                      <span>{link.name}</span>
+                      <ChevronDown
+                        className={`h-3.5 w-3.5 transition-transform duration-200 ${desktopServicesOpen ? "rotate-180" : ""}`}
+                        aria-hidden="true"
+                      />
+                    </button>
+
+                    <AnimatePresence>
+                      {desktopServicesOpen && (
+                        <motion.div
+                          id="services-dropdown"
+                          className="dropdown-menu"
+                          initial={{ opacity: 0, y: -8 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: -8 }}
+                          transition={{ duration: 0.18 }}
+                        >
+                          <div className="glass-strong rounded-2xl p-2 shadow-2xl border border-[#d4af37]/30">
+                            {serviceLinks.map((sl) => (
+                              <Link
+                                key={sl.href}
+                                href={sl.href}
+                                onClick={closeMenu}
+                                className={`dropdown-item ${isActive(sl.href) ? "active" : ""}`}
+                              >
+                                <span
+                                  className="h-7 w-7 rounded-lg flex items-center justify-center shrink-0"
+                                  style={{
+                                    background: isActive(sl.href)
+                                      ? "rgba(212, 175, 55, 0.2)"
+                                      : "rgba(212, 175, 55, 0.08)",
+                                    color: "var(--gold)",
+                                  }}
+                                >
+                                  <sl.icon className="h-4 w-4" aria-hidden="true" />
+                                </span>
+                                <span className="truncate">{sl.name}</span>
+                              </Link>
+                            ))}
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                ) : (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    onClick={closeMenu}
+                    className={`navbar-link ${isActive(link.href) ? "active" : ""}`}
+                  >
+                    <link.icon className="h-4 w-4 text-[#d4af37]" aria-hidden="true" />
+                    <span>{link.name}</span>
+                  </Link>
+                )
+              )}
             </div>
 
-            {/* RIGHT ACTIONS */}
-            <div className="hidden lg:flex lg:items-center lg:gap-3">
-              <ThemeToggle />
-              <motion.div whileTap={{ scale: 0.98 }} style={{ display: "inline-flex" }}>
-                <a
-                  href="/enquiry"
-                  className="btn-gold-lg"
-                >
-                  Get a Quote
-                  <motion.div
-                    className="w-8 h-8 flex-shrink-0 flex items-center justify-center rounded-full"
-                    style={{ background: "rgba(212, 175, 55, 0.2)", border: "1px solid rgba(212, 175, 55, 0.3)" }}
-                    whileHover={{ scale: 1.1, rotate: 180 }}
-                    transition={{ duration: 0.3 }}
-                  >
-                    <ChevronDown className="h-4 w-4" aria-hidden="true" />
-                  </motion.div>
-                </a>
-              </motion.div>
+            {/* RIGHT: CTA BUTTON */}
+            <div className="hidden lg:flex items-center shrink-0">
+              <Link
+                href="/enquiry"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap bg-gradient-to-r from-[#d4af37] to-[#f3d56f] text-[#080808] shadow-md hover:shadow-[0_10px_25px_-6px_rgba(212,175,55,0.55)] hover:-translate-y-0.5 transition-all duration-200"
+              >
+                <span>Get a Quote</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
             </div>
 
             {/* MOBILE MENU BUTTON */}
             <button
               type="button"
-              onClick={() => setMenuOpen(!menuOpen)}
+              onClick={() => setMenuOpen((prev) => !prev)}
               aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
-              className="lg:hidden p-2 rounded-xl transition-colors z-10"
-              style={{
-                background: "rgba(255, 255, 255, 0.05)",
-                border: "1px solid var(--border)",
-                color: "var(--text-primary)",
-              }}
+              className="lg:hidden p-2 rounded-xl border border-[#d4af37]/30 bg-[#141414] text-white hover:border-[#d4af37] transition-colors z-10"
             >
-              {menuOpen ? <X className="h-7 w-7" aria-hidden="true" /> : <Menu className="h-7 w-7" aria-hidden="true" />}
+              {menuOpen ? <X className="h-6 w-6" aria-hidden="true" /> : <Menu className="h-6 w-6" aria-hidden="true" />}
             </button>
           </div>
         </div>
@@ -310,17 +249,16 @@ export default function Navbar() {
         {menuOpen && (
           <motion.div
             id="mobile-menu"
-            className="fixed top-20 left-0 right-0 lg:hidden overflow-hidden z-50"
+            className="fixed top-20 left-0 right-0 lg:hidden overflow-y-auto max-h-[calc(100vh-5rem)] z-50 bg-[#0b0b0b]/98 backdrop-blur-xl border-b border-[#d4af37]/25"
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.3, ease: "easeInOut" }}
-            style={{ background: "var(--background)", borderBottom: "1px solid var(--border)" }}
+            transition={{ duration: 0.25, ease: "easeInOut" }}
           >
-            <div className="px-4 py-6 space-y-4">
-              {mainLinks.map((link) => (
+            <div className="px-4 py-5 space-y-2">
+              {mainLinks.map((link) =>
                 link.isDropdown ? (
-                  <div key={link.href} className="border-t pt-4" style={{ borderColor: "var(--border)" }}>
+                  <div key={link.href} className="pt-1">
                     <button
                       ref={mobileServicesButtonRef}
                       type="button"
@@ -329,18 +267,18 @@ export default function Navbar() {
                       aria-expanded={servicesOpen}
                       aria-controls="mobile-services"
                       aria-label="Services menu"
-                      className="w-full flex items-center justify-between px-4 py-3 rounded-xl text-base font-medium transition-all"
-                      style={{
-                        color: servicesOpen || serviceLinks.some((l) => isActive(l.href)) ? "var(--gold)" : "var(--text-secondary)",
-                        background: servicesOpen || serviceLinks.some((l) => isActive(l.href)) ? "rgba(212, 175, 55, 0.1)" : "transparent",
-                      }}
+                      className={`w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-medium transition-all ${
+                        servicesOpen || servicesActive
+                          ? "text-[#f3d56f] bg-[#d4af37]/12"
+                          : "text-[#b8b8b8]"
+                      }`}
                     >
                       <span className="flex items-center gap-3">
-                        <link.icon className="h-5 w-5" aria-hidden="true" />
+                        <link.icon className="h-4 w-4 text-[#d4af37]" aria-hidden="true" />
                         {link.name}
                       </span>
                       <ChevronDown
-                        className={`h-5 w-5 transition-transform duration-200 ${servicesOpen ? "rotate-180" : ""}`}
+                        className={`h-4 w-4 transition-transform duration-200 ${servicesOpen ? "rotate-180" : ""}`}
                         aria-hidden="true"
                       />
                     </button>
@@ -350,31 +288,26 @@ export default function Navbar() {
                         <motion.div
                           id="mobile-services"
                           ref={mobileDropdownRef}
-                          className="mt-3 space-y-1 pl-2"
+                          className="mt-1.5 space-y-1 pl-3 border-l border-[#d4af37]/25 ml-4"
                           initial={{ opacity: 0, height: 0 }}
                           animate={{ opacity: 1, height: "auto" }}
                           exit={{ opacity: 0, height: 0 }}
                           transition={{ duration: 0.2 }}
                         >
-                          {serviceLinks.map((sl, i) => (
-                            <motion.div
+                          {serviceLinks.map((sl) => (
+                            <Link
                               key={sl.href}
-                              initial={{ opacity: 0, x: -10 }}
-                              animate={{ opacity: 1, x: 0 }}
-                              transition={{ delay: 0.03 * i, duration: 0.2 }}
+                              href={sl.href}
+                              onClick={closeMenu}
+                              className={`flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-all ${
+                                isActive(sl.href)
+                                  ? "text-[#f3d56f] bg-[#d4af37]/10"
+                                  : "text-[#b8b8b8] hover:text-white"
+                              }`}
                             >
-                              <Link
-                                href={sl.href}
-                                onClick={handleServiceLinkClick}
-                                className={`flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-all ${isActive(sl.href) ? "text-[var(--gold)]" : "text-[var(--text-secondary)]"}`}
-                                style={{ background: isActive(sl.href) ? "rgba(212, 175, 55, 0.1)" : "transparent" }}
-                              >
-                                <span className="h-5 w-5 flex items-center justify-center" style={{ color: isActive(sl.href) ? "var(--gold)" : "var(--text-muted)" }}>
-                                  <sl.icon className="h-5 w-5" aria-hidden="true" />
-                                </span>
-                                {sl.name}
-                              </Link>
-                            </motion.div>
+                              <sl.icon className="h-4 w-4 text-[#d4af37]" aria-hidden="true" />
+                              {sl.name}
+                            </Link>
                           ))}
                         </motion.div>
                       )}
@@ -385,27 +318,28 @@ export default function Navbar() {
                     key={link.href}
                     href={link.href}
                     onClick={closeMenu}
-                    className={`flex items-center gap-3 px-4 py-3 rounded-xl text-base font-medium transition-all ${isActive(link.href) ? "text-[var(--gold)]" : "text-[var(--text-secondary)]"}`}
-                    style={{ background: isActive(link.href) ? "rgba(212, 175, 55, 0.1)" : "transparent" }}
+                    className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all ${
+                      isActive(link.href)
+                        ? "text-[#f3d56f] bg-[#d4af37]/12"
+                        : "text-[#b8b8b8] hover:text-white"
+                    }`}
                   >
-                    <link.icon className="h-5 w-5" aria-hidden="true" />
+                    <link.icon className="h-4 w-4 text-[#d4af37]" aria-hidden="true" />
                     {link.name}
                   </Link>
                 )
-              ))}
+              )}
 
               {/* MOBILE ACTIONS */}
-              <div className="flex flex-col gap-3 pt-4 border-t" style={{ borderColor: "var(--border)" }}>
-                <ThemeToggle />
-                <Button
-                  variant="gold"
-                  size="lg"
-                  fullWidth
+              <div className="pt-3 border-t border-[#d4af37]/20">
+                <Link
+                  href="/enquiry"
                   onClick={closeMenu}
-                  rightIcon={<ChevronDown className="h-4 w-4" aria-hidden="true" />}
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-gradient-to-r from-[#d4af37] to-[#f3d56f] text-[#080808]"
                 >
-                  Get a Quote
-                </Button>
+                  <span>Get a Quote</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
               </div>
             </div>
           </motion.div>
@@ -416,13 +350,12 @@ export default function Navbar() {
       <AnimatePresence>
         {menuOpen && (
           <motion.div
-            className="fixed inset-0 z-40 lg:hidden"
+            className="fixed inset-0 z-40 lg:hidden bg-black/60 backdrop-blur-xs"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={closeMenu}
             aria-hidden="true"
-            style={{ background: "rgba(0, 0, 0, 0.5)" }}
           />
         )}
       </AnimatePresence>

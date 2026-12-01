@@ -27,7 +27,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: "RJ GROUPS | Premium Multi-Service Business Solutions",
   description:
-    "RJ GROUPS - Your trusted partner for recruitment, tourism, travel booking, accommodation, vehicle services, and financial services. One destination for all your business needs.",
+    "RJ GROUPS - Your trusted partner for recruitment, tourism, travel booking, accommodation, vehicle services, software development, and financial services.",
   keywords: [
     "recruitment",
     "tourism",
@@ -35,6 +35,7 @@ export const metadata: Metadata = {
     "accommodation",
     "vehicle services",
     "financial services",
+    "software development",
     "RJ GROUPS",
     "multi-service business",
   ],
@@ -48,7 +49,7 @@ export const metadata: Metadata = {
     siteName: "RJ GROUPS",
     images: [
       {
-        url: "/images/logo.png",
+        url: "/images/Logo.png",
         width: 1200,
         height: 630,
         alt: "RJ GROUPS - Multi-Service Partner",
@@ -60,16 +61,16 @@ export const metadata: Metadata = {
     title: "RJ GROUPS | Premium Multi-Service Business Solutions",
     description:
       "Your trusted partner for recruitment, tourism, travel booking, accommodation, vehicle services, and financial services.",
-    images: ["/images/logo.png"],
+    images: ["/images/Logo.png"],
   },
   robots: {
     index: true,
     follow: true,
   },
   icons: {
-    icon: "/images/logo.png",
-    shortcut: "/images/logo.png",
-    apple: "/images/logo.png",
+    icon: "/images/Logo.png",
+    shortcut: "/images/Logo.png",
+    apple: "/images/Logo.png",
   },
 };
 
@@ -88,16 +89,15 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${manrope.variable} ${playfair.variable} ${inter.variable} h-full antialiased`}
-      suppressHydrationWarning
     >
       <head>
         <link rel="preconnect" href="https://images.unsplash.com" />
       </head>
-      <body className="min-h-full flex flex-col">
+      <body className="min-h-full flex flex-col bg-[#080808] text-white">
         <ThemeProvider>
           <ClientProviders>
             <Navbar />
-            <main className="flex flex-col flex-1 pt-20 lg:pt-20">{children}</main>
+            <div className="flex flex-col flex-1 pt-20">{children}</div>
             <Footer />
           </ClientProviders>
         </ThemeProvider>

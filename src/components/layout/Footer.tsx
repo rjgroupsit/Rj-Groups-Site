@@ -1,332 +1,188 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { Mail, Phone, MapPin, ArrowRight, Sparkles, Users, Send, Globe } from "lucide-react";
+import { Mail, Phone, MapPin, ArrowUpRight, Globe, Users, Send, Share2 } from "lucide-react";
 import { EMAIL, EMAIL_LINK, PHONE_NUMBERS, PHONE_LINKS, GOOGLE_MAPS_LINK, SERVICES } from "@/lib/constants";
 import Logo from "@/components/ui/Logo";
+import { WhatsAppIcon } from "@/components/ui/WhatsAppFloatingButton";
 
 const quickLinks = [
   { name: "Home", href: "/" },
-  { name: "About", href: "/about" },
+  { name: "About Us", href: "/about" },
   { name: "Services", href: "/services" },
+  { name: "Careers", href: "/recruitment" },
   { name: "Contact", href: "/contact" },
-  { name: "Enquiry", href: "/enquiry" },
+  { name: "Get a Quote", href: "/enquiry" },
 ];
 
 const socialLinks = [
   { name: "Facebook", href: "https://facebook.com", icon: Users },
-  { name: "Instagram", href: "https://instagram.com", icon: Send },
+  { name: "Instagram", href: "https://instagram.com", icon: Share2 },
   { name: "LinkedIn", href: "https://linkedin.com", icon: Globe },
-  { name: "YouTube", href: "https://youtube.com", icon: Mail },
+  { name: "Email", href: EMAIL_LINK, icon: Send },
 ];
 
 const whatsappNumber = "919443679373";
-const whatsappLink = `https://wa.me/${whatsappNumber}`;
-
-const addressLines = [
-  "Enrich Point, 13/4/A3,",
-  "Opposite Venkateshwara Jewellery,",
-  "Tritapuram, Kuzhithurai Post – 629163,",
-  "Kanyakumari District, Tamil Nadu, India.",
-];
+const whatsappLink = `https://wa.me/${whatsappNumber}?text=Hello%20RJ%20GROUPS%2C%20I%20would%20like%20to%20enquire%20about%20your%20services.`;
 
 export default function Footer() {
   const currentYear = 2026;
 
-  const serviceLinks = SERVICES.map((service) => ({
-    name: service.title,
-    href: service.href,
-  }));
-
   return (
-    <footer className="relative bg-white text-[#171717]">
-      <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
-        <div className="absolute top-0 left-0 w-full h-24 bg-gradient-to-b from-[#FFF1C2]/30 to-transparent" />
-      </div>
+    <footer className="relative bg-[#050505] text-white border-t border-[#d4af37]/25">
+      {/* Subtle top gold accent line */}
+      <div
+        className="h-[2px] w-full"
+        style={{ background: "linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.7), transparent)" }}
+        aria-hidden="true"
+      />
 
-      <div className="relative w-full max-w-[1240px] mx-auto px-[24px] py-[60px] lg:py-[96px]">
-        <motion.div
-          className="footer-grid gap-[32px]"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.8, ease: [0.25, 0.46, 0.45, 0.94] }}
-        >
-          {/* COLUMN 1 - COMPANY INFORMATION */}
-          <motion.div
-            className="border-r border-[#E5C15B]/30 pr-[32px] lg:pr-0"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-          >
-            <Link href="/" className="flex items-center gap-3 mb-4" aria-label="RJ GROUPS - Home">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10">
+          {/* COLUMN 1 - COMPANY INFO */}
+          <div className="lg:col-span-4 space-y-4">
+            <Link href="/" className="inline-flex items-center" aria-label="RJ GROUPS - Home">
               <Logo variant="footer" showFullName={false} />
             </Link>
 
-            <p className="text-sm font-semibold text-[#171717] mb-2 tracking-tight">
-              CONSULTANCY AND TRAVEL AGENCY PRIVATE LIMITED
+            <p className="text-[11px] font-semibold tracking-[0.1em] text-[#d4af37] uppercase">
+              Consultancy and Travel Agency Private Limited
             </p>
 
-            <p className="text-sm leading-relaxed mb-6 text-[#454545]">
-              RJ GROUPS brings together recruitment, tourism, travel booking,
-              accommodation, vehicle services, and financial services under one trusted platform.
+            <p className="text-sm text-[#a6a6a6] leading-relaxed max-w-sm">
+              Your trusted multi-service corporate partner for recruitment, IT &amp; software solutions,
+              tourism, travel booking, accommodation, vehicles, and financial services.
             </p>
 
-            <p className="text-sm font-medium text-[#171717] mb-6">
-              Your Trusted Partner.
-            </p>
-
-            <div className="flex gap-3">
-              {socialLinks.map((social, index) => (
-                <motion.a
+            <div className="flex items-center gap-2.5 pt-1">
+              {socialLinks.map((social) => (
+                <a
                   key={social.name}
                   href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  target={social.href.startsWith("http") ? "_blank" : undefined}
+                  rel={social.href.startsWith("http") ? "noopener noreferrer" : undefined}
                   aria-label={social.name}
-                  className="w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-300"
-                  style={{ background: "#FFF1C2", border: "1px solid #E5B52F", color: "#171717" }}
-                  whileHover={{ scale: 1.05, y: -2 }}
-                  whileTap={{ scale: 0.95 }}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.3 + index * 0.05 }}
+                  className="w-9 h-9 rounded-lg flex items-center justify-center bg-[#141414] border border-[#d4af37]/25 text-[#d4af37] hover:bg-[#d4af37] hover:text-[#080808] transition-all duration-200"
                 >
-                  <social.icon className="h-5 w-5" aria-hidden="true" />
-                </motion.a>
+                  <social.icon className="h-4 w-4" aria-hidden="true" />
+                </a>
               ))}
             </div>
-          </motion.div>
+          </div>
 
           {/* COLUMN 2 - QUICK LINKS */}
-          <motion.div
-            className="border-r border-[#E5C15B]/30 pr-[32px] lg:pr-0"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.15 }}
-          >
-            <h3 className="font-semibold text-lg mb-6 text-[#171717]">
+          <div className="lg:col-span-2">
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-[#f3d56f] mb-4">
               Quick Links
             </h3>
             <nav aria-label="Quick links">
-              <ul className="space-y-3" role="list">
-                {quickLinks.map((link, index) => (
-                  <motion.li
-                    key={link.href}
-                    initial={{ opacity: 0, x: -10 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.2 + index * 0.05 }}
-                  >
+              <ul className="space-y-2.5">
+                {quickLinks.map((link) => (
+                  <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="flex items-center gap-2 text-sm transition-all duration-300 group"
-                      style={{ color: "#454545" }}
+                      className="inline-flex items-center gap-1.5 text-sm text-[#b0b0b0] hover:text-[#f3d56f] transition-colors"
                     >
-                      {link.name}
-                      <motion.div
-                        className="w-5 h-5 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100"
-                        style={{ background: "#FFF1C2", border: "1px solid #E5B52F" }}
-                        whileHover={{ scale: [1, 1.1, 1] }}
-                        transition={{ duration: 0.3 }}
-                      >
-                        <ArrowRight className="h-3 w-3" style={{ color: "#D4AF37" }} aria-hidden="true" />
-                      </motion.div>
+                      <span>{link.name}</span>
                     </Link>
-                  </motion.li>
+                  </li>
                 ))}
               </ul>
             </nav>
-          </motion.div>
+          </div>
 
           {/* COLUMN 3 - OUR SERVICES */}
-          <motion.div
-            className="border-r border-[#E5C15B]/30 pr-[32px] lg:pr-0"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-          >
-            <h3 className="font-semibold text-lg mb-6 text-[#171717]">
+          <div className="lg:col-span-3">
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-[#f3d56f] mb-4">
               Our Services
             </h3>
             <nav aria-label="Our services">
-              <ul className="space-y-3" role="list">
-                {serviceLinks.map((link, index) => (
-                  <motion.li
-                    key={link.href}
-                    initial={{ opacity: 0, x: -10 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.2 + index * 0.05 }}
-                  >
+              <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2">
+                {SERVICES.map((service) => (
+                  <li key={service.id}>
                     <Link
-                      href={link.href}
-                      className="flex items-center gap-2 text-sm transition-all duration-300 group"
-                      style={{ color: "#454545" }}
+                      href={service.href}
+                      className="inline-flex items-center gap-1.5 text-sm text-[#b0b0b0] hover:text-[#f3d56f] transition-colors"
                     >
-                      {link.name}
-                      <motion.div
-                        className="w-5 h-5 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100"
-                        style={{ background: "#FFF1C2", border: "1px solid #E5B52F" }}
-                        whileHover={{ scale: [1, 1.1, 1] }}
-                        transition={{ duration: 0.3 }}
-                      >
-                        <ArrowRight className="h-3 w-3" style={{ color: "#D4AF37" }} aria-hidden="true" />
-                      </motion.div>
+                      <span>{service.title}</span>
                     </Link>
-                  </motion.li>
+                  </li>
                 ))}
               </ul>
             </nav>
-          </motion.div>
+          </div>
 
-          {/* COLUMN 4 - CONTACT INFORMATION */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.25 }}
-          >
-            <h3 className="font-semibold text-lg mb-6 text-[#171717]">
-              Contact Information
+          {/* COLUMN 4 - COMPACT CONTACT INFO */}
+          <div className="lg:col-span-3 space-y-3.5">
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-[#f3d56f] mb-4">
+              Contact Us
             </h3>
-            <div className="contact-grid gap-[16px]">
-              <motion.div
-                className="flex items-start gap-3 min-h-[115px] w-full p-[18px] rounded-[18px] bg-[#FFF1C2] border border-[#E5B52F]"
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.3 }}
-                whileHover={{ y: -2 }}
-              >
-                <div className="flex-shrink-0 w-[48px] h-[48px] p-2 rounded-lg bg-[#FFF1C2]/50 border border-[#E5B52F]">
-                  <MapPin className="h-5 w-5 text-[#171717]" aria-hidden="true" />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <p className="text-sm font-semibold text-[#171717] leading-none mb-1">Visit Us</p>
-                  <a
-                    href={GOOGLE_MAPS_LINK}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-sm text-[#454545] leading-relaxed block hover:text-[#D4AF37] transition-colors"
-                    dangerouslySetInnerHTML={{ __html: addressLines.join("<br>") }}
-                  />
-                </div>
-              </motion.div>
 
-              <motion.div
-                className="flex items-start gap-3 min-h-[115px] w-full p-[18px] rounded-[18px] bg-[#FFF1C2] border border-[#E5B52F]"
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.35 }}
-                whileHover={{ y: -2 }}
-              >
-                <div className="flex-shrink-0 w-[48px] h-[48px] p-2 rounded-lg bg-[#FFF1C2]/50 border border-[#E5B52F]">
-                  <Phone className="h-5 w-5 text-[#171717]" aria-hidden="true" />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <p className="text-sm font-semibold text-[#171717] leading-none mb-2">Phone / Enquiries</p>
-                  <div className="space-y-1">
-                    {PHONE_NUMBERS.map((phone, index) => (
-                      <a
-                        key={phone}
-                        href={PHONE_LINKS[index]}
-                        className="text-sm text-[#454545] leading-relaxed block hover:text-[#D4AF37] transition-colors"
-                      >
-                        {phone}
-                      </a>
-                    ))}
-                  </div>
-                </div>
-              </motion.div>
-
-              <motion.div
-                className="flex items-start gap-3 min-h-[115px] w-full p-[18px] rounded-[18px] bg-[#FFF1C2] border border-[#E5B52F]"
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.4 }}
-                whileHover={{ y: -2 }}
-              >
-                <div className="flex-shrink-0 w-[48px] h-[48px] p-2 rounded-lg bg-[#FFF1C2]/50 border border-[#E5B52F]">
-                  <Mail className="h-5 w-5 text-[#171717]" aria-hidden="true" />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <p className="text-sm font-semibold text-[#171717] leading-none mb-1">Email Us</p>
-                  <a
-                    href={EMAIL_LINK}
-                    className="text-sm text-[#454545] leading-relaxed block hover:text-[#D4AF37] transition-colors break-words"
-                  >
-                    {EMAIL}
-                  </a>
-                </div>
-              </motion.div>
-
-              <motion.div
-                className="flex items-start gap-3 min-h-[115px] w-full p-[18px] rounded-[18px] bg-[#FFF1C2] border border-[#E5B52F]"
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.45 }}
-                whileHover={{ y: -2 }}
-              >
-                <div className="flex-shrink-0 w-[48px] h-[48px] p-2 rounded-lg bg-[#E8F5E9] border border-[#2E7D32]">
-                  <Sparkles className="h-5 w-5 text-[#25D366]" aria-hidden="true" />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <p className="text-sm font-semibold text-[#171717] leading-none mb-1">WhatsApp Support</p>
-                  <a
-                    href={whatsappLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-sm text-[#454545] leading-relaxed block hover:text-[#D4AF37] transition-colors"
-                  >
-                    Chat with us on WhatsApp
-                  </a>
-                </div>
-              </motion.div>
-            </div>
-          </motion.div>
-        </motion.div>
-
-        <motion.div
-          className="mt-[32px] relative"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.5 }}
-        >
-          <div className="h-[1px] bg-gradient-to-r from-transparent via-[#E5B52F] to-transparent mx-[32px]" />
-        </motion.div>
-
-        <motion.div
-          className="mt-[32px] flex flex-col md:flex-row justify-between items-center gap-4"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.6 }}
-        >
-          <p className="text-sm text-center md:text-left text-[#454545]">
-            © {currentYear} RJ GROUPS. All Rights Reserved.
-          </p>
-
-          <nav aria-label="Legal links" className="flex flex-wrap justify-center gap-4 md:gap-6">
-            <Link
-              href="/privacy-policy"
-              className="text-sm transition-colors hover:text-[#D4AF37]"
-              style={{ color: "#454545" }}
+            <a
+              href={GOOGLE_MAPS_LINK}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-start gap-3 text-sm text-[#b0b0b0] hover:text-[#f3d56f] transition-colors group"
             >
+              <MapPin className="h-4 w-4 text-[#d4af37] shrink-0 mt-1" aria-hidden="true" />
+              <span className="leading-relaxed text-xs sm:text-sm">
+                Enrich Point, 13/4/A3, Opp. Venkateshwara Jewellery, Tritapuram, Kuzhithurai – 629163,
+                Kanyakumari Dist., TN
+              </span>
+            </a>
+
+            <div className="flex items-start gap-3 text-sm">
+              <Phone className="h-4 w-4 text-[#d4af37] shrink-0 mt-1" aria-hidden="true" />
+              <div className="grid grid-cols-2 gap-x-3 gap-y-1">
+                {PHONE_NUMBERS.map((phone, index) => (
+                  <a
+                    key={phone}
+                    href={PHONE_LINKS[index]}
+                    className="text-xs sm:text-sm text-[#b0b0b0] hover:text-[#f3d56f] transition-colors whitespace-nowrap"
+                  >
+                    {phone}
+                  </a>
+                ))}
+              </div>
+            </div>
+
+            <a
+              href={EMAIL_LINK}
+              className="flex items-center gap-3 text-sm text-[#b0b0b0] hover:text-[#f3d56f] transition-colors"
+            >
+              <Mail className="h-4 w-4 text-[#d4af37] shrink-0" aria-hidden="true" />
+              <span className="break-all">{EMAIL}</span>
+            </a>
+
+            <a
+              href={whatsappLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-[#25D366]/12 border border-[#25D366]/35 text-[#4ade80] hover:bg-[#25D366]/20 transition-colors text-xs sm:text-sm font-medium mt-1"
+            >
+              <WhatsAppIcon className="w-4 h-4 text-[#25D366]" />
+              <span>WhatsApp Support</span>
+              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+
+        {/* BOTTOM BAR */}
+        <div className="mt-8 pt-5 border-t border-[#d4af37]/15 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-[#8a8a8a]">
+          <p>© {currentYear} RJ GROUPS Consultancy and Travel Agency Private Limited. All Rights Reserved.</p>
+
+          <nav aria-label="Legal links" className="flex flex-wrap justify-center gap-5">
+            <Link href="/privacy-policy" className="hover:text-[#f3d56f] transition-colors">
               Privacy Policy
             </Link>
-            <Link
-              href="/terms-and-conditions"
-              className="text-sm transition-colors hover:text-[#D4AF37]"
-              style={{ color: "#454545" }}
-            >
-              Terms & Conditions
+            <Link href="/terms-and-conditions" className="hover:text-[#f3d56f] transition-colors">
+              Terms &amp; Conditions
             </Link>
-            <Link
-              href="/enquiry"
-              className="text-sm transition-colors hover:text-[#D4AF37]"
-              style={{ color: "#454545" }}
-            >
+            <Link href="/enquiry" className="hover:text-[#f3d56f] transition-colors">
               Enquiry
             </Link>
           </nav>
-        </motion.div>
+        </div>
       </div>
     </footer>
   );

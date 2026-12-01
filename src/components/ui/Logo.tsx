@@ -15,39 +15,56 @@ export default function Logo({
   showFullName = true,
 }: LogoProps) {
   const sizeConfig = {
-    navbar: { logoHeight: 70, logoWidth: 180, textSize: "lg", fullNameSize: "xs" },
-    footer: { logoHeight: 48, logoWidth: 140, textSize: "xl", fullNameSize: "xs" },
-    mobile: { logoHeight: 55, logoWidth: 145, textSize: "base", fullNameSize: "xs" },
+    navbar: {
+      imgSize: 48,
+      boxClass: "w-10 h-10 sm:w-12 sm:h-12",
+      titleClass: "text-base sm:text-lg",
+      subtitleClass: "text-[9px] xl:text-[10px]",
+    },
+    footer: {
+      imgSize: 44,
+      boxClass: "w-11 h-11",
+      titleClass: "text-lg",
+      subtitleClass: "text-[10px]",
+    },
+    mobile: {
+      imgSize: 40,
+      boxClass: "w-10 h-10",
+      titleClass: "text-base",
+      subtitleClass: "text-[9px]",
+    },
   };
 
   const config = sizeConfig[variant];
 
   return (
-    <div className={cn("flex items-center gap-3", className)}>
-      <Image
-        src="/images/Logo.png"
-        alt="RJ GROUPS Official Logo"
-        width={config.logoWidth}
-        height={config.logoHeight}
-        priority={variant === "navbar"}
-        className={cn("object-contain w-[145px] sm:w-[180px] h-[55px] sm:h-[70px]", variant === "mobile" && "w-[145px] h-[55px]")}
-        style={{ maxWidth: "100%" }}
-      />
-      <div className="hidden sm:block">
-        <h1 className={`font-bold text-${config.textSize}`} style={{ color: "var(--text-primary)", lineHeight: 1.2 }}>
-          RJ GROUPS
-        </h1>
-        {showFullName && (
-          <p className={`text-${config.fullNameSize} -mt-0.5 font-medium`} style={{ color: "var(--gold)", lineHeight: 1.2 }}>
-            CONSULTANCY AND TRAVEL AGENCY PRIVATE LIMITED
-          </p>
-        )}
+    <div className={cn("flex items-center gap-2.5 sm:gap-3 shrink-0", className)}>
+      <div className={cn("relative shrink-0 flex items-center justify-center", config.boxClass)}>
+        <Image
+          src="/images/Logo.png"
+          alt="RJ GROUPS Official Logo"
+          width={config.imgSize}
+          height={config.imgSize}
+          priority={variant === "navbar"}
+          className="w-full h-full object-contain"
+        />
       </div>
-      {/* Mobile view - only show short name to prevent overflow */}
-      <div className="sm:hidden">
-        <h1 className={`font-bold text-${config.textSize}`} style={{ color: "var(--text-primary)", lineHeight: 1.2 }}>
+      <div className="min-w-0 flex flex-col justify-center">
+        <span
+          className={cn("font-bold tracking-wide text-white leading-tight whitespace-nowrap", config.titleClass)}
+        >
           RJ GROUPS
-        </h1>
+        </span>
+        {showFullName && (
+          <span
+            className={cn(
+              "hidden sm:block font-medium tracking-[0.08em] text-[#d4af37] leading-tight whitespace-nowrap mt-0.5",
+              config.subtitleClass
+            )}
+          >
+            CONSULTANCY AND TRAVEL AGENCY PRIVATE LIMITED
+          </span>
+        )}
       </div>
     </div>
   );

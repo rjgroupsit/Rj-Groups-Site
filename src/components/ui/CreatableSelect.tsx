@@ -93,11 +93,11 @@ export function CreatableSelect<T extends { label: string; value: string }>({
     switch (e.key) {
       case "ArrowDown":
         e.preventDefault();
-        setHighlightedIndex((prev) => (prev + 1) % totalOptions);
+        if (totalOptions > 0) setHighlightedIndex((prev) => (prev + 1) % totalOptions);
         break;
       case "ArrowUp":
         e.preventDefault();
-        setHighlightedIndex((prev) => (prev - 1 + totalOptions) % totalOptions);
+        if (totalOptions > 0) setHighlightedIndex((prev) => (prev - 1 + totalOptions) % totalOptions);
         break;
       case "Enter":
         e.preventDefault();
@@ -130,15 +130,12 @@ export function CreatableSelect<T extends { label: string; value: string }>({
     if (!isOpen) setIsOpen(true);
   };
 
-  const handleClickOutside = useCallback(
-    (e: MouseEvent) => {
-      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
-        setIsOpen(false);
-        setHighlightedIndex(-1);
-      }
-    },
-    []
-  );
+  const handleClickOutside = useCallback((e: MouseEvent) => {
+    if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
+      setIsOpen(false);
+      setHighlightedIndex(-1);
+    }
+  }, []);
 
   useEffect(() => {
     document.addEventListener("mousedown", handleClickOutside);
@@ -147,9 +144,7 @@ export function CreatableSelect<T extends { label: string; value: string }>({
 
   useEffect(() => {
     if (isOpen && optionsRef.current) {
-      const highlightedElement = optionsRef.current.querySelector(
-        `[data-highlighted="true"]`
-      );
+      const highlightedElement = optionsRef.current.querySelector(`[data-highlighted="true"]`);
       if (highlightedElement) {
         highlightedElement.scrollIntoView({ block: "nearest" });
       }
@@ -157,15 +152,15 @@ export function CreatableSelect<T extends { label: string; value: string }>({
   }, [highlightedIndex, isOpen]);
 
   const displayValue = value?.label || "";
+  const hasAsterisk = label?.trim().endsWith("*");
+  const cleanLabel = hasAsterisk ? label?.trim().slice(0, -1).trim() : label;
 
   return (
-    <div
-      ref={containerRef}
-      className={cn("relative w-full", className)}
-    >
+    <div ref={containerRef} className={cn("relative w-full", className)}>
       {label && (
-        <label htmlFor={inputId} className="block text-sm font-medium mb-2 label-light">
-          {label} {required && <span style={{ color: "var(--gold)" }}>*</span>}
+        <label htmlFor={inputId} className="block text-sm font-medium mb-1.5 text-white/90">
+          {cleanLabel}
+          {(required || hasAsterisk) && <span className="text-[#d4af37] ml-1">*</span>}
         </label>
       )}
 
@@ -182,49 +177,38 @@ export function CreatableSelect<T extends { label: string; value: string }>({
           aria-activedescendant={highlightedIndex >= 0 ? `${inputId}-option-${highlightedIndex}` : undefined}
           disabled={disabled}
           className={cn(
-            "w-full px-4 py-3.5 text-left rounded-xl border transition-all duration-300 focus-visible",
-            "bg-[var(--background)]",
+            "w-full px-3.5 py-2.5 text-sm text-left rounded-xl border bg-[#0c0c0c] transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#d4af37]/25 pr-12",
             disabled
               ? "opacity-50 cursor-not-allowed"
               : error
-                ? "border-red-500/50 focus:border-red-500"
-                : "border-[var(--border)] focus:border-[var(--gold)] hover:border-[var(--gold)]/50",
-            "placeholder-[var(--text-muted)]",
-            "pr-12"
+                ? "border-amber-400"
+                : "border-[#d4af37]/25 focus:border-[#d4af37] hover:border-[#d4af37]/50"
           )}
-          style={{
-            color: "var(--text-primary)",
-            background: "var(--background)",
-          }}
         >
-          <span className={cn("flex-1 truncate", displayValue ? "" : "text-[var(--text-muted)]")}>
+          <span className={cn("block truncate", displayValue ? "text-white" : "text-[#777777]")}>
             {displayValue || placeholder}
           </span>
 
-          <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-2" aria-hidden="true">
-            {searchQuery && (
-              <motion.button
-                type="button"
+          <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-1.5">
+            {value && !disabled && (
+              <span
+                role="button"
+                tabIndex={-1}
                 onClick={(e) => {
                   e.stopPropagation();
+                  onChange(null);
                   setSearchQuery("");
-                  setHighlightedIndex(-1);
                 }}
-                className="p-1 rounded transition-colors"
-                style={{ color: "var(--text-muted)", background: "transparent" }}
-                whileHover={{ scale: 1.1, color: "var(--gold)" }}
-                whileTap={{ scale: 0.9 }}
-                aria-label="Clear search"
+                className="p-0.5 rounded text-[#888888] hover:text-[#d4af37]"
+                aria-label="Clear selection"
               >
-                <X className="h-4 w-4" />
-              </motion.button>
+                <X className="h-3.5 w-3.5" />
+              </span>
             )}
-
             <ChevronDown
               className={cn(
-                "h-5 w-5 transition-transform duration-200",
-                isOpen ? "rotate-180" : "",
-                error ? "text-red-500" : "text-[var(--text-muted)]"
+                "h-4 w-4 transition-transform duration-200 text-[#888888]",
+                isOpen ? "rotate-180 text-[#d4af37]" : ""
               )}
               aria-hidden="true"
             />
@@ -232,15 +216,9 @@ export function CreatableSelect<T extends { label: string; value: string }>({
         </button>
 
         {error && (
-          <motion.p
-            id={`${inputId}-error`}
-            className="mt-2 text-sm"
-            style={{ color: "var(--gold)" }}
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-          >
+          <p id={`${inputId}-error`} className="mt-1.5 text-xs text-amber-400">
             Please select a valid option
-          </motion.p>
+          </p>
         )}
 
         <AnimatePresence>
@@ -249,31 +227,30 @@ export function CreatableSelect<T extends { label: string; value: string }>({
               ref={dropdownRef}
               id={`${inputId}-listbox`}
               role="listbox"
-              className="absolute z-50 w-full mt-1.5 max-h-96 overflow-auto rounded-xl glass-strong shadow-2xl card-light-gold"
-              initial={{ opacity: 0, y: -8, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -8, scale: 0.98 }}
-              transition={{ duration: 0.15, ease: "easeOut" }}
+              className="absolute z-50 w-full mt-1.5 max-h-72 overflow-auto rounded-xl bg-[#141414] border border-[#d4af37]/35 shadow-2xl"
+              initial={{ opacity: 0, y: -6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.15 }}
             >
               <div className="p-2">
                 <div className="relative mb-2">
-                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4" style={{ color: "var(--text-muted)" }} aria-hidden="true" />
+                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#888888]" aria-hidden="true" />
                   <input
                     type="text"
                     value={searchQuery}
                     onChange={handleInputChange}
                     onKeyDown={handleKeyDown}
                     placeholder={searchPlaceholder}
-                    className="w-full pl-10 pr-4 py-2.5 rounded-xl text-sm transition-all input-light"
+                    className="w-full pl-9 pr-3 py-2 rounded-lg text-sm input-light"
                     autoFocus
                     aria-label="Search options"
-                    aria-controls={`${inputId}-options`}
                   />
                 </div>
 
-                <div ref={optionsRef} id={`${inputId}-options`} role="presentation">
+                <div ref={optionsRef} id={`${inputId}-options`} role="presentation" className="space-y-0.5">
                   {filteredOptions.map((option, index) => (
-                    <motion.div
+                    <div
                       key={option.value}
                       role="option"
                       id={`${inputId}-option-${index}`}
@@ -282,73 +259,38 @@ export function CreatableSelect<T extends { label: string; value: string }>({
                       onClick={() => handleOptionSelect(option)}
                       onMouseEnter={() => setHighlightedIndex(index)}
                       className={cn(
-                        "px-3 py-2.5 rounded-xl text-sm font-medium transition-all cursor-pointer select-none",
-                        highlightedIndex === index
-                          ? "bg-gradient-to-r from-yellow-500/20 to-orange-500/20 text-yellow-400"
-                          : "text-[var(--text-secondary)] hover:text-[var(--gold)] hover:bg-white/5"
+                        "relative flex items-center justify-between px-3 py-2 rounded-lg text-sm font-medium transition-colors cursor-pointer select-none",
+                        highlightedIndex === index || value?.value === option.value
+                          ? "bg-[#d4af37]/15 text-[#f3d56f]"
+                          : "text-[#b8b8b8] hover:text-white hover:bg-white/5"
                       )}
-                      style={{
-                        color: highlightedIndex === index ? "var(--gold)" : "var(--text-secondary)",
-                        background: highlightedIndex === index ? "rgba(212, 175, 55, 0.1)" : "transparent",
-                      }}
-                      initial={{ opacity: 0, x: -10 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ duration: 0.15, delay: index * 0.01 }}
                     >
-                      {option.label}
+                      <span>{option.label}</span>
                       {value?.value === option.value && (
-                        <Check className="absolute right-3 h-4 w-4" style={{ color: "var(--gold)" }} aria-hidden="true" />
+                        <Check className="h-4 w-4 text-[#d4af37]" aria-hidden="true" />
                       )}
-                    </motion.div>
+                    </div>
                   ))}
 
                   {showCreateOption && (
-                    <motion.div
+                    <div
                       role="option"
                       id={`${inputId}-option-create`}
                       aria-selected={highlightedIndex === filteredOptions.length}
                       data-highlighted={highlightedIndex === filteredOptions.length}
                       onClick={handleCreateOption}
                       onMouseEnter={() => setHighlightedIndex(filteredOptions.length)}
-                      className={cn(
-                        "px-3 py-2.5 rounded-xl text-sm font-medium transition-all cursor-pointer select-none flex items-center gap-2",
-                        highlightedIndex === filteredOptions.length
-                          ? "bg-gradient-to-r from-yellow-500/20 to-orange-500/20 text-yellow-400"
-                          : "text-[var(--gold)] hover:bg-yellow-500/10"
-                      )}
-                      style={{
-                        color: highlightedIndex === filteredOptions.length ? "var(--gold)" : "var(--gold)",
-                        background: highlightedIndex === filteredOptions.length ? "rgba(212, 175, 55, 0.1)" : "transparent",
-                      }}
-                      initial={{ opacity: 0, x: -10 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ duration: 0.15 }}
+                      className="px-3 py-2 rounded-lg text-sm font-medium cursor-pointer flex items-center gap-2 text-[#f3d56f] bg-[#d4af37]/12"
                     >
-                      <motion.span
-                        className="p-1 rounded-full flex items-center justify-center"
-                        style={{ background: "rgba(212, 175, 55, 0.2)", color: "var(--gold)" }}
-                        initial={{ scale: 0.8 }}
-                        animate={{ scale: 1 }}
-                        transition={{ duration: 0.2 }}
-                      >
-                        <Plus className="h-3 w-3" aria-hidden="true" />
-                      </motion.span>
+                      <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>
                         {createOptionText} &ldquo;{searchQuery}&rdquo;
                       </span>
-                    </motion.div>
+                    </div>
                   )}
 
                   {filteredOptions.length === 0 && !showCreateOption && (
-                    <div className="px-3 py-3 text-center text-sm" style={{ color: "var(--text-muted)" }}>
-                      {noOptionsMessage}
-                    </div>
-                  )}
-
-                  {searchPlaceholder && !searchQuery && filteredOptions.length > 0 && (
-                    <div className="px-3 py-2 text-center text-xs" style={{ color: "var(--text-muted)" }}>
-                      {searchPlaceholder}
-                    </div>
+                    <div className="px-3 py-3 text-center text-sm text-[#888888]">{noOptionsMessage}</div>
                   )}
                 </div>
               </div>
@@ -356,12 +298,7 @@ export function CreatableSelect<T extends { label: string; value: string }>({
           )}
         </AnimatePresence>
 
-        <input
-          type="hidden"
-          name={name}
-          value={value?.value || ""}
-          readOnly
-        />
+        <input type="hidden" name={name} value={value?.value || ""} readOnly />
       </div>
     </div>
   );

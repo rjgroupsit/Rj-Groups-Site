@@ -2,7 +2,6 @@
 
 import { forwardRef, ButtonHTMLAttributes, ReactNode, AnchorHTMLAttributes } from "react";
 import { motion } from "framer-motion";
-import { useTheme } from "./theme-provider";
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: "gold" | "orange" | "outline" | "ghost";
@@ -15,9 +14,9 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const sizeClasses = {
-  sm: "px-4 py-2 text-sm",
-  md: "px-6 py-3 text-base",
-  lg: "px-8 py-4 text-lg",
+  sm: "px-4 py-2 text-xs sm:text-sm",
+  md: "px-5 py-2.5 text-sm sm:text-base",
+  lg: "px-6 py-3 text-sm sm:text-base",
 };
 
 const variantClasses = {
@@ -43,8 +42,6 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     },
     ref
   ) => {
-    const { theme } = useTheme();
-
     return (
       <motion.div
         whileTap={{ scale: 0.98 }}
@@ -100,8 +97,6 @@ export function ButtonLink({
   disabled,
   ...props
 }: ButtonLinkProps) {
-  const { theme } = useTheme();
-
   if (loading) {
     return (
       <motion.div whileTap={{ scale: 0.98 }} style={{ display: "inline-flex" }}>

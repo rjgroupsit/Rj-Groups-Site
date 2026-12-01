@@ -85,7 +85,7 @@ export default function TermsAndConditionsPage() {
         onClick={() => setIsSidebarOpen(!isSidebarOpen)}
         aria-label={isSidebarOpen ? "Close sidebar" : "Open sidebar"}
         aria-expanded={isSidebarOpen}
-        className="fixed top-4 left-4 z-50 lg:hidden p-3 rounded-xl glass-strong shadow-lg"
+        className="fixed top-24 left-4 z-50 lg:hidden p-3 rounded-xl glass-strong shadow-lg"
         style={{ borderColor: "rgba(212, 175, 55, 0.3)" }}
       >
         {isSidebarOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
