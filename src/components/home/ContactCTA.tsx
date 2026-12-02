@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { ButtonLink } from "@/components/ui/button";
+import { TiltCard } from "@/components/ui/TiltCard";
 import { Mail, Phone, MapPin, ArrowRight } from "lucide-react";
 import { EMAIL, EMAIL_LINK, PHONE_NUMBERS, PHONE_LINKS, OFFICE_ADDRESS, GOOGLE_MAPS_LINK } from "@/lib/constants";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppFloatingButton";
@@ -132,36 +133,42 @@ export default function ContactCTA() {
 
         {/* QUICK CONTACT CARDS */}
         <div className="grid sm:grid-cols-3 gap-5">
-          <a
-            href={GOOGLE_MAPS_LINK}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="p-5 rounded-2xl card-light-gold group block"
-          >
+          <TiltCard className="mb-0">
+            <a
+              href={GOOGLE_MAPS_LINK}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-5 rounded-2xl card-light-gold group block"
+            >
             <div className="w-10 h-10 rounded-xl flex items-center justify-center mb-3 icon-gold-wrapper">
               <MapPin className="h-5 w-5" aria-hidden="true" />
             </div>
             <h3 className="text-base font-bold mb-1.5 text-white">Visit Us</h3>
             <p className="text-xs sm:text-sm text-[#b8b8b8] leading-relaxed">{OFFICE_ADDRESS}</p>
-          </a>
+            </a>
+          </TiltCard>
 
-          <a href={EMAIL_LINK} className="p-5 rounded-2xl card-light-gold group block">
-            <div className="w-10 h-10 rounded-xl flex items-center justify-center mb-3 icon-gold-wrapper">
-              <Mail className="h-5 w-5" aria-hidden="true" />
-            </div>
-            <h3 className="text-base font-bold mb-1.5 text-white">Email Us</h3>
-            <p className="text-xs sm:text-sm text-[#f3d56f]">{EMAIL}</p>
-          </a>
+          <TiltCard className="mb-0">
+            <a href={EMAIL_LINK} className="p-5 rounded-2xl card-light-gold group block">
+              <div className="w-10 h-10 rounded-xl flex items-center justify-center mb-3 icon-gold-wrapper">
+                <Mail className="h-5 w-5" aria-hidden="true" />
+              </div>
+              <h3 className="text-base font-bold mb-1.5 text-white">Email Us</h3>
+              <p className="text-xs sm:text-sm text-[#f3d56f]">{EMAIL}</p>
+            </a>
+          </TiltCard>
 
-          <a href={PHONE_LINKS[0]} className="p-5 rounded-2xl card-light-gold group block">
-            <div className="w-10 h-10 rounded-xl flex items-center justify-center mb-3 icon-gold-wrapper">
-              <Phone className="h-5 w-5" aria-hidden="true" />
-            </div>
-            <h3 className="text-base font-bold mb-1.5 text-white">Call Us</h3>
-            <p className="text-xs sm:text-sm text-[#b8b8b8] leading-relaxed">
-              {PHONE_NUMBERS.join(" • ")}
-            </p>
-          </a>
+          <TiltCard className="mb-0">
+            <a href={PHONE_LINKS[0]} className="p-5 rounded-2xl card-light-gold group block">
+              <div className="w-10 h-10 rounded-xl flex items-center justify-center mb-3 icon-gold-wrapper">
+                <Phone className="h-5 w-5" aria-hidden="true" />
+              </div>
+              <h3 className="text-base font-bold mb-1.5 text-white">Call Us</h3>
+              <p className="text-xs sm:text-sm text-[#b8b8b8] leading-relaxed">
+                {PHONE_NUMBERS.join(" • ")}
+              </p>
+            </a>
+          </TiltCard>
         </div>
       </div>
     </section>

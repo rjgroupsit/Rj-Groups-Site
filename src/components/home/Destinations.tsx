@@ -6,6 +6,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { SectionTitle } from "@/components/ui/section-title";
 import { ButtonLink } from "@/components/ui/button";
+import { TiltCard } from "@/components/ui/TiltCard";
 import { MapPin, Star, ChevronRight, Globe, Plane } from "lucide-react";
 
 interface Destination {
@@ -168,10 +169,10 @@ export default function Destinations() {
           transition={{ duration: 0.5 }}
         >
           {filteredDestinations.map((destination, index) => (
-            <article
-              key={destination.id}
-              className="relative card-hover group overflow-hidden h-full card-light-gold flex flex-col"
-            >
+            <TiltCard key={destination.id} className="mb-0">
+              <article
+                className="relative card-hover group overflow-hidden h-full card-light-gold flex flex-col"
+              >
               {/* IMAGE */}
               <div className="relative h-48 overflow-hidden">
                 {!failedImages.includes(destination.id) ? (
@@ -235,6 +236,7 @@ export default function Destinations() {
                 </div>
               </div>
             </article>
+            </TiltCard>
           ))}
         </motion.div>
 

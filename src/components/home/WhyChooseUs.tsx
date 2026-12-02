@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { SectionTitle } from "@/components/ui/section-title";
+import { TiltCard } from "@/components/ui/TiltCard";
 import { Shield, Users, Globe, Heart, Zap, Award } from "lucide-react";
 
 const reasons = [
@@ -66,10 +67,10 @@ export default function WhyChooseUs() {
           transition={{ duration: 0.5 }}
         >
           {reasons.map((reason) => (
-            <article
-              key={reason.title}
-              className="relative card-hover group p-5 lg:p-6 h-full card-light-gold"
-            >
+            <TiltCard key={reason.title} className="mb-0">
+              <article
+                className="relative card-hover group p-5 lg:p-6 h-full card-light-gold"
+              >
               <div className="w-11 h-11 rounded-xl flex items-center justify-center mb-4 icon-gold-wrapper">
                 <reason.icon className="h-5 w-5" aria-hidden="true" />
               </div>
@@ -78,6 +79,7 @@ export default function WhyChooseUs() {
 
               <p className="text-sm leading-relaxed text-[#b8b8b8]">{reason.description}</p>
             </article>
+            </TiltCard>
           ))}
         </motion.div>
       </div>

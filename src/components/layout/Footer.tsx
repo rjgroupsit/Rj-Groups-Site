@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { Mail, Phone, MapPin, ArrowUpRight, Globe, Users, Send, Share2 } from "lucide-react";
-import { EMAIL, EMAIL_LINK, PHONE_NUMBERS, PHONE_LINKS, GOOGLE_MAPS_LINK, SERVICES } from "@/lib/constants";
+import { EMAIL, EMAIL_LINK, OFFICE_ADDRESS, PHONE_NUMBERS, PHONE_LINKS, GOOGLE_MAPS_LINK, SERVICES } from "@/lib/constants";
 import Logo from "@/components/ui/Logo";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppFloatingButton";
 
@@ -16,14 +16,21 @@ const quickLinks = [
 ];
 
 const socialLinks = [
-  { name: "Facebook", href: "https://facebook.com", icon: Users },
-  { name: "Instagram", href: "https://instagram.com", icon: Share2 },
-  { name: "LinkedIn", href: "https://linkedin.com", icon: Globe },
-  { name: "Email", href: EMAIL_LINK, icon: Send },
+  { name: "Facebook", href: "https://www.facebook.com/share/18qxtSBqMK/", icon: Users },
+  { name: "Instagram", href: "https://www.instagram.com/rj_groups_official?evlk=d2M1bnRobHZ6dGt2", icon: Share2 },
+  { name: "LinkedIn", href: "www.linkedin.com/in/rj-groups-consultancy-hr-undefined-493418453", icon: Globe },
+  { name: "Email", href: "https://mail.google.com/mail/?view=cm&fs=1&to=rjgroups2025@gmail.com", icon: Send },
 ];
 
-const whatsappNumber = "919443679373";
-const whatsappLink = `https://wa.me/${whatsappNumber}?text=Hello%20RJ%20GROUPS%2C%20I%20would%20like%20to%20enquire%20about%20your%20services.`;
+// WhatsApp Support
+const whatsappNumber = "919994465373";
+
+const whatsappMessage =
+  "Hello RJ GROUPS, I would like to enquire about your services.";
+
+const whatsappLink = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+  whatsappMessage
+)}`;
 
 export default function Footer() {
   const currentYear = 2026;
@@ -126,8 +133,7 @@ export default function Footer() {
             >
               <MapPin className="h-4 w-4 text-[#d4af37] shrink-0 mt-1" aria-hidden="true" />
               <span className="leading-relaxed text-xs sm:text-sm">
-                Enrich Point, 13/4/A3, Opp. Venkateshwara Jewellery, Tritapuram, Kuzhithurai – 629163,
-                Kanyakumari Dist., TN
+                {OFFICE_ADDRESS}
               </span>
             </a>
 

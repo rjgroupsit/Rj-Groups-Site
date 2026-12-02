@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { motion } from "framer-motion";
 import { SectionTitle } from "@/components/ui/section-title";
 import { Button, ButtonLink } from "@/components/ui/button";
@@ -20,6 +20,7 @@ import {
   Clock,
   Upload,
   FileCheck,
+  Send,
 } from "lucide-react";
 
 interface JobOpening {
@@ -189,6 +190,7 @@ export default function RecruitmentPage() {
   const [errors, setErrors] = useState<FormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { notify } = useNotify();
+  const formRef = useRef<HTMLFormElement>(null);
 
   const filteredJobs = jobOpenings.filter((job) =>
     roleFilter === "All" ? true : job.category === roleFilter
@@ -281,18 +283,49 @@ export default function RecruitmentPage() {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    // Prevent multiple submissions while a request is in flight.
+    if (isSubmitting) return;
     if (!validate()) return;
 
     setIsSubmitting(true);
-    await new Promise((resolve) => setTimeout(resolve, 1000));
 
-    notify({
-      type: "success",
-      title: "Application Submitted",
-      message: `Thank you for applying for ${formData.position}. Our HR team will contact you soon.`,
-      duration: 5000,
-    });
+    // Capture the form element reference (safe pattern, no async release issues).
+    const form = formRef.current;
 
+    // Build the WhatsApp message with all candidate details.
+    const resumeFileName = formData.resume ? formData.resume.name : "Not uploaded";
+
+    const message = [
+      "RJ GROUPS - NEW JOB APPLICATION",
+      "",
+      "Candidate Details:",
+      "",
+      `Name: ${formData.name}`,
+      `Email: ${formData.email}`,
+      `Phone: ${formData.phone}`,
+      `Age: ${formData.age}`,
+      `Gender: ${formData.gender}`,
+      `Qualification: ${formData.qualification}`,
+      `Experience: ${formData.experience}`,
+      `Position Applied: ${formData.position}`,
+      `Skills: ${formData.skills}`,
+      `Resume: ${resumeFileName}`,
+      "",
+      "Cover Letter:",
+      "Not provided separately (skills and details above).",
+      "",
+      "Please review this candidate application.",
+      "",
+      "Note: Please attach the resume file manually in WhatsApp before sending.",
+    ].join("\n");
+
+    const whatsappNumber = "919994465373";
+    const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+
+    // Open WhatsApp click-to-chat in a new tab. The candidate must manually press Send.
+    window.open(whatsappUrl, "_blank");
+
+    // Reset the form after opening WhatsApp.
     setFormData({
       name: "",
       email: "",
@@ -307,7 +340,18 @@ export default function RecruitmentPage() {
       privacyAccepted: false,
     });
     setErrors({});
-    e.currentTarget.reset();
+    form?.reset();
+
+    // Notify that WhatsApp opened (not that the application was sent).
+    notify({
+      type: "info",
+      title: "WhatsApp Opened",
+      message:
+        "WhatsApp has opened with your application details prefilled. Please review and press Send in WhatsApp to complete your application.",
+      duration: 8000,
+      dismissible: true,
+    });
+
     setIsSubmitting(false);
   };
 
@@ -382,7 +426,7 @@ export default function RecruitmentPage() {
           <SectionTitle
             badge="We Are Hiring"
             title="Current Job Openings"
-            subtitle="All listed openings are full-time, on-site positions at our Kuzhithurai, Kanyakumari District office."
+            subtitle="All listed openings are full-time, on-site positions at our Kuzhithurai, Tamil Nadu office."
             headingLevel={2}
           />
 
@@ -482,6 +526,7 @@ export default function RecruitmentPage() {
 
           <div className="mt-8 max-w-3xl mx-auto">
             <form
+              ref={formRef}
               onSubmit={handleSubmit}
               noValidate
               className="space-y-5 card-gold-gradient p-6 sm:p-8 rounded-2xl"
@@ -666,9 +711,9 @@ export default function RecruitmentPage() {
                   size="lg"
                   fullWidth
                   loading={isSubmitting}
-                  rightIcon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
+                  rightIcon={<Send className="h-4 w-4" aria-hidden="true" />}
                 >
-                  {isSubmitting ? "Submitting..." : "Submit Application"}
+                  {isSubmitting ? "Opening WhatsApp..." : "Submit Application via WhatsApp"}
                 </Button>
               </div>
             </form>

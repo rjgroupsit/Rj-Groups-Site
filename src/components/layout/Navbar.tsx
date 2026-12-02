@@ -151,13 +151,13 @@ export default function Navbar() {
                       ref={servicesButtonRef}
                       type="button"
                       onClick={handleDesktopServicesClick}
+                      className={`dropdown-trigger cursor-pointer navbar-btn-hover ${
+                        desktopServicesOpen || servicesActive ? "text-[#f3d56f] bg-[#d4af37]/12" : ""
+                      }`}
                       aria-haspopup="true"
                       aria-expanded={desktopServicesOpen}
                       aria-controls="services-dropdown"
                       aria-label="Services menu"
-                      className={`dropdown-trigger cursor-pointer ${
-                        desktopServicesOpen || servicesActive ? "text-[#f3d56f] bg-[#d4af37]/12" : ""
-                      }`}
                     >
                       <link.icon className="h-4 w-4 text-[#d4af37]" aria-hidden="true" />
                       <span>{link.name}</span>

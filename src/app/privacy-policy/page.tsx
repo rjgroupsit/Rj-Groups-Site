@@ -449,7 +449,7 @@ export default function PrivacyPolicyPage() {
                     <div className="p-4 rounded-xl card-light-gold">
                       <p className="font-medium text-heading-light">Address</p>
                       <address className="mt-1 not-italic text-sm text-body-light">
-                        Enrich Point, 13/4/A3, Opposite Venkateshwara Jewellery, Tritapuram, Kuzhithurai Post &ndash; 629163, Kanyakumari District, Tamil Nadu, India
+                        Enrich Point, 13/4/A3, Opposite to Venkateshwara Jewellery, Tritapuram, Kuzhithurai, Tamil Nadu – 629163, India.
                       </address>
                     </div>
                 </div>

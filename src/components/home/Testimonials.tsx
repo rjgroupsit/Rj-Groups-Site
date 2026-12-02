@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { SectionTitle } from "@/components/ui/section-title";
 import { ButtonLink } from "@/components/ui/button";
+import { TiltCard } from "@/components/ui/TiltCard";
 import { Star, ChevronLeft, ChevronRight, MessageSquare, MapPin } from "lucide-react";
 
 interface Testimonial {
@@ -122,10 +123,10 @@ export default function Testimonials() {
           transition={{ duration: 0.5 }}
         >
           {visibleTestimonials.map((testimonial) => (
-            <article
-              key={testimonial.id}
-              className="relative card-hover p-5 lg:p-6 h-full flex flex-col card-light-gold"
-            >
+            <TiltCard key={testimonial.id} className="mb-0">
+              <article
+                className="relative card-hover p-5 lg:p-6 h-full flex flex-col card-light-gold"
+              >
               {/* STAR RATING */}
               <div className="flex gap-1 mb-3" aria-label={`${testimonial.rating} out of 5 stars`}>
                 {Array.from({ length: 5 }, (_, i) => (
@@ -165,6 +166,7 @@ export default function Testimonials() {
                 </div>
               </div>
             </article>
+            </TiltCard>
           ))}
         </motion.div>
 

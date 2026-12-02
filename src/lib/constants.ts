@@ -52,7 +52,7 @@ export const COMPANY_INFO: Readonly<CompanyInfo> = {
     "Professional solutions for recruitment, tourism, travel, accommodation, vehicles, and financial services.",
   email: "rjgroups2025@gmail.com",
   phone: "+91 94436 79373",
-  address: "Enrich Point, 13/4/A3, Opposite Venkateshwara Jewellery, Tritapuram, Kuzhithurai Post – 629163, Kanyakumari District, Tamil Nadu, India",
+  address: "Enrich Point, 13/4/A3, Opposite to Venkateshwara Jewellery, Tritapuram, Kuzhithurai, Tamil Nadu – 629163, India.",
   website: "https://www.rj-groups.com",
 };
 
@@ -243,7 +243,7 @@ export const EMAIL = "rjgroups2025@gmail.com";
 export const EMAIL_LINK = `mailto:${EMAIL}`;
 
 export const OFFICE_ADDRESS =
-  "Enrich Point, 13/4/A3, Opposite Venkateshwara Jewellery, Tritapuram, Kuzhithurai Post – 629163, Kanyakumari District, Tamil Nadu, India";
+  "Enrich Point, 13/4/A3, Opposite to Venkateshwara Jewellery, Tritapuram, Kuzhithurai, Tamil Nadu – 629163, India.";
 
 export const GOOGLE_MAPS_LINK = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(OFFICE_ADDRESS)}`;
 

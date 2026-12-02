@@ -1,7 +1,7 @@
 "use client";
 
-import { motion } from "framer-motion";
 import Image from "next/image";
+import { motion } from "framer-motion";
 import { ButtonLink } from "@/components/ui/button";
 import { ArrowRight, Users, Shield, Sparkles } from "lucide-react";
 
@@ -45,6 +45,7 @@ const orbitPositions = serviceImages.map((service) => {
     image: service.image,
     left: `calc(50% + ${x - HALF_SIZE}px)`,
     top: `calc(50% + ${y - HALF_SIZE}px)`,
+    delay: serviceImages.indexOf(service) * 0.25,
   };
 });
 
@@ -128,14 +129,8 @@ export default function Hero() {
           >
             <div className="globe-container">
               <div className="globe-core">
-                {/* Rotating subtle gold rings */}
-                <div
-                  className="globe-ring globe-ring-1"
-                  style={{
-                    boxShadow:
-                      "0 0 60px rgba(212, 175, 55, 0.14), inset 0 0 60px rgba(212, 175, 55, 0.08)",
-                  }}
-                />
+                {/* Rotating subtle gold rings - CSS animations */}
+                <div className="globe-ring globe-ring-1" />
                 <div className="globe-ring globe-ring-2" />
                 <div className="globe-ring globe-ring-3" />
 
@@ -151,23 +146,14 @@ export default function Hero() {
                   />
                 </div>
 
-                {/* Orbiting service photographs */}
+                {/* Orbiting service photographs - CSS floating animations */}
                 {orbitPositions.map((pos, index) => (
                   <div
                     key={pos.label}
                     className="orbit-service-position"
                     style={{ left: pos.left, top: pos.top }}
                   >
-                    <motion.div
-                      className="orbiting-service-image"
-                      animate={{ y: [0, -6, 0] }}
-                      transition={{
-                        delay: index * 0.25,
-                        duration: 4.5 + (index % 3),
-                        repeat: Infinity,
-                        ease: "easeInOut",
-                      }}
-                    >
+                    <div className="orbiting-service-image float-service">
                       <Image
                         src={pos.image}
                         alt={pos.label}
@@ -175,9 +161,10 @@ export default function Hero() {
                         height={ORBIT_IMAGE_SIZE}
                         sizes="74px"
                         className="orbit-service-photo"
+                        loading="lazy"
                       />
                       <span className="orbit-service-overlay">{pos.label}</span>
-                    </motion.div>
+                    </div>
                   </div>
                 ))}
               </div>

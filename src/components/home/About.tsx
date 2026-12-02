@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { SectionTitle } from "@/components/ui/section-title";
 import { ButtonLink } from "@/components/ui/button";
+import { TiltCard } from "@/components/ui/TiltCard";
 import {
   Target,
   Eye,
@@ -184,7 +185,8 @@ export default function About() {
 
           <div className="grid md:grid-cols-2 gap-6 mt-8">
             {missionVision.map((item) => (
-              <div key={item.title} className="p-6 rounded-2xl card-light-gold h-full">
+              <TiltCard key={item.title} className="mb-0">
+                <div className="p-6 rounded-2xl card-light-gold h-full">
                 <div className="w-11 h-11 rounded-xl flex items-center justify-center mb-4 icon-gold-wrapper">
                   <item.icon className="h-5 w-5" aria-hidden="true" />
                 </div>
@@ -193,6 +195,7 @@ export default function About() {
                   {item.description}
                 </p>
               </div>
+            </TiltCard>
             ))}
           </div>
         </motion.div>
@@ -214,13 +217,15 @@ export default function About() {
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-8">
             {coreValues.map((value) => (
-              <div key={value.title} className="p-5 lg:p-6 rounded-2xl card-light-gold h-full">
+              <TiltCard key={value.title} className="mb-0">
+                <div className="p-5 lg:p-6 rounded-2xl card-light-gold h-full">
                 <div className="w-11 h-11 rounded-xl flex items-center justify-center mb-4 icon-gold-wrapper">
                   <value.icon className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <h3 className="text-lg font-bold mb-2 text-white">{value.title}</h3>
                 <p className="text-sm leading-relaxed text-[#b8b8b8]">{value.description}</p>
               </div>
+            </TiltCard>
             ))}
           </div>
         </motion.div>

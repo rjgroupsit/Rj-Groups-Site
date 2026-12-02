@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import { SectionTitle } from "@/components/ui/section-title";
 import { ButtonLink } from "@/components/ui/button";
+import { TiltCard } from "@/components/ui/TiltCard";
 import {
   Globe,
   Plane,
@@ -128,7 +129,8 @@ export default function Services() {
           transition={{ duration: 0.5 }}
         >
           {services.map((service) => (
-            <article key={service.id} className="relative service-card group flex flex-col p-5 lg:p-6">
+            <TiltCard key={service.id} className="mb-0">
+              <div className="relative service-card group flex flex-col p-5 lg:p-6">
               {/* Top gold accent bar */}
               <div
                 className="absolute top-0 left-0 right-0 h-[2px] opacity-60 group-hover:opacity-100 transition-opacity"
@@ -178,7 +180,8 @@ export default function Services() {
                   <ChevronRight className="h-4 w-4" aria-hidden="true" />
                 </span>
               </Link>
-            </article>
+            </div>
+          </TiltCard>
           ))}
         </motion.div>
 
