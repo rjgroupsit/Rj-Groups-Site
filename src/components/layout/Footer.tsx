@@ -18,7 +18,7 @@ const quickLinks = [
 const socialLinks = [
   { name: "Facebook", href: "https://www.facebook.com/share/18qxtSBqMK/", icon: Users },
   { name: "Instagram", href: "https://www.instagram.com/rj_groups_official?evlk=d2M1bnRobHZ6dGt2", icon: Share2 },
-  { name: "LinkedIn", href: "www.linkedin.com/in/rj-groups-consultancy-hr-undefined-493418453", icon: Globe },
+  { name: "LinkedIn", href: "www.linkedin.com/in/rj-groups", icon: Globe },
   { name: "Email", href: "https://mail.google.com/mail/?view=cm&fs=1&to=rjgroups2025@gmail.com", icon: Send },
 ];
 
